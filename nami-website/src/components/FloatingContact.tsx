@@ -59,7 +59,7 @@ export function FloatingContact({ lang }: { lang: Lang }) {
   return (
     <nav
       aria-label={tr({ ja: "お問い合わせ", en: "Contact" }, lang)}
-      className="fixed bottom-4 right-3 z-[45] flex flex-col gap-2.5 md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2"
+      className="fixed bottom-20 right-3 z-[45] flex flex-col gap-2.5 md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2"
     >
       {items.map((i) => (
         <a

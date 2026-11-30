@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
 
+/** Built once at build time (the site is published as plain files). */
+export const dynamic = "force-static";
+
 export const alt = "NAMI — Japandi interior design, based in Sydney";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

@@ -8,6 +8,9 @@ import { guides } from "@/data/guides";
 import { brands } from "@/data/brands";
 import { localHref } from "@/lib/lang";
 
+/** Built once at build time (the site is published as plain files). */
+export const dynamic = "force-static";
+
 /** Every page in English (main) with its Japanese twin linked as an alternate. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

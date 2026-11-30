@@ -143,7 +143,7 @@
       if (phoneQr) {
         qrBox.style.right = "4.5rem";
         qrBox.style.top = "auto";
-        qrBox.style.bottom = "1rem";
+        qrBox.style.bottom = "5.5rem";
         var open = document.createElement("a");
         open.href = a.getAttribute("data-qr-open");
         open.target = "_blank";
