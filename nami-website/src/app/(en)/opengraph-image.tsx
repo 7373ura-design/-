@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 /** Built once at build time (the site is published as plain files). */
@@ -7,7 +9,22 @@ export const alt = "NAMI — Japandi interior design, based in Sydney";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+function asDataUrl(file: string, type: string) {
+  const bytes = readFileSync(join(process.cwd(), "public", "images", file));
+  return `data:${type};base64,${bytes.toString("base64")}`;
+}
+
+/*
+ * Layout: the logo sits in the centre square (x 285–915), because LINE and
+ * other chat apps crop share images to a square. Real project photos fill the
+ * two sides and only show where the full wide card is displayed.
+ */
 export default function OpengraphImage() {
+  const emblem = asDataUrl("logo/nami-emblem.png", "image/png");
+  const logo = asDataUrl("logo/nami-logo.png", "image/png");
+  const left = asDataUrl("portfolio/welcome-home/03.jpg", "image/jpeg");
+  const right = asDataUrl("portfolio/simply-special/01.jpg", "image/jpeg");
+
   return new ImageResponse(
     (
       <div
@@ -15,37 +32,39 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          position: "relative",
           background: "#F7F1E5",
           color: "#073B5C",
-          fontFamily: "serif",
         }}
       >
+        <img src={left} width={270} height={630} style={{ objectFit: "cover", objectPosition: "35% 50%" }} />
         <div
           style={{
-            position: "absolute",
-            right: 120,
-            top: 70,
-            width: 260,
-            height: 260,
-            borderRadius: 9999,
-            background: "#F04B32",
+            width: 660,
+            height: 630,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
           }}
-        />
-        <svg width="1200" height="260" viewBox="0 0 1200 260" style={{ position: "absolute", left: 0, bottom: 0 }}>
-          <path d="M0 110 C 200 30, 360 30, 520 90 S 860 170, 1040 100 S 1140 60, 1200 70 L 1200 260 L 0 260 Z" fill="#75C9D5" />
-          <path d="M0 150 C 180 90, 380 100, 560 140 S 900 190, 1200 120 L 1200 260 L 0 260 Z" fill="#008FB5" />
-          <path d="M0 200 C 220 160, 420 170, 640 196 S 1020 220, 1200 186 L 1200 260 L 0 260 Z" fill="#075985" />
-        </svg>
-        <div style={{ display: "flex", flexDirection: "column", padding: "110px 90px" }}>
-          <div style={{ fontSize: 128, letterSpacing: 28 }}>NAMI</div>
-          <div style={{ fontSize: 22, letterSpacing: 9, marginTop: 8, fontFamily: "sans-serif" }}>
-            NEST AND MEMORIES INSIDE
+        >
+          <img src={emblem} width={250} height={246} />
+          {/* The wordmark, cut from the horizontal logo (letters start at x≈235 of 724). */}
+          <div style={{ display: "flex", width: 254, height: 98, overflow: "hidden", marginTop: 30 }}>
+            <img src={logo} width={377} height={98} style={{ marginLeft: -123 }} />
           </div>
-          <div style={{ fontSize: 30, marginTop: 36, color: "#075985" }}>
-            Japandi interior design · Based in Sydney
+          <div
+            style={{
+              marginTop: 26,
+              fontSize: 22,
+              letterSpacing: 8,
+              color: "#075985",
+              fontFamily: "sans-serif",
+            }}
+          >
+            INTERIOR DESIGN · SYDNEY
           </div>
         </div>
+        <img src={right} width={270} height={630} style={{ objectFit: "cover", objectPosition: "40% 50%" }} />
       </div>
     ),
     size,
