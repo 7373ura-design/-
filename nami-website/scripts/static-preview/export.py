@@ -68,6 +68,7 @@ for r,fn in routes.items():
     body=re.sub(r'\s(srcSet|srcset|sizes)="[^"]*"','',body)
     body=re.sub(r'src="/_next/image\?url=([^&"]+)[^"]*"',lambda m:'src="'+unquote(m.group(1)).lstrip('/')+'"',body)
     body=re.sub(r'src="/images/',r'src="images/',body)
+    body=re.sub(r'data-qr="/images/',r'data-qr="images/',body)
     body=body.replace('action="javascript', 'data-x="')
     htmlcls=re.search(r'<html[^>]*class="([^"]*)"',h).group(1)
     lang=re.search(r'<html[^>]*data-lang="([^"]*)"',h).group(1)

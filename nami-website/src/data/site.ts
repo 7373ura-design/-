@@ -19,7 +19,11 @@ export const site = {
   phoneIntl: "+61406880243",
   /** Chat apps for the floating buttons. Leave LINE / WeChat empty until the IDs are set. */
   whatsapp: "https://wa.me/61406880243",
-  line: "https://lin.ee/rcwUfcc",
+  /** Opens WhatsApp itself on a phone. */
+  whatsappApp: "whatsapp://send?phone=61406880243",
+  /** LINE official account @090uiqxw: opens the add-friend screen in LINE. */
+  line: "https://line.me/R/ti/p/@090uiqxw",
+  lineApp: "line://ti/p/@090uiqxw",
   wechat: "https://u.wechat.com/kDr5JdFcXya2qu37WkaZUUU?s=2",
 };
 

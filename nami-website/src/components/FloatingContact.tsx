@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { site } from "@/data/site";
 import { InstagramIcon, MailIcon } from "@/components/SocialIcons";
-import { localHref, type Lang } from "@/lib/lang";
+import type { Lang } from "@/lib/lang";
 import { tr } from "@/lib/tr";
 
 function WhatsAppIcon({ className = "h-6 w-6" }: { className?: string }) {
@@ -33,48 +32,44 @@ function WeChatIcon({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-/** Contact buttons that stay on the right while scrolling. */
+/**
+ * Contact buttons that stay on the right while scrolling. Each one opens its
+ * app: on a phone LINE, WhatsApp and WeChat open directly (nami.js tries the
+ * app first, then the web link); on a computer LINE and WeChat show their QR
+ * code to scan with a phone. Email opens the mail app.
+ */
 export function FloatingContact({ lang }: { lang: Lang }) {
   const btn =
     "flex h-12 w-12 items-center justify-center rounded-full bg-navy text-paper shadow-lg ring-1 ring-paper/30 transition-transform hover:scale-105 hover:bg-deep";
+  const scan = tr({ ja: "スマートフォンで読み取ってください", en: "Scan with your phone" }, lang);
   const items = [
-    site.line && { href: site.line, label: "LINE", icon: <LineIcon />, ext: true },
-    site.whatsapp && { href: site.whatsapp, label: "WhatsApp", icon: <WhatsAppIcon />, ext: true },
-    { href: site.instagram, label: "Instagram DM", icon: <InstagramIcon />, ext: true },
-    { href: localHref(lang, "/book"), label: tr({ ja: "無料相談の予約", en: "Book a free consultation" }, lang), icon: <MailIcon />, ext: false },
-  ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; ext: boolean }[];
+    site.wechat && { href: site.wechat, label: "WeChat", icon: <WeChatIcon />, qr: "/images/contact/wechat-qr.png" },
+    site.line && { href: site.line, label: "LINE", icon: <LineIcon />, app: site.lineApp, qr: "/images/contact/line-qr.png" },
+    site.whatsapp && { href: site.whatsapp, label: "WhatsApp", icon: <WhatsAppIcon />, app: site.whatsappApp },
+    { href: site.instagram, label: "Instagram", icon: <InstagramIcon /> },
+    { href: `mailto:${site.email}`, label: tr({ ja: "メール", en: "Email" }, lang), icon: <MailIcon />, mail: true },
+  ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; app?: string; qr?: string; mail?: boolean }[];
   return (
     <nav
       aria-label={tr({ ja: "お問い合わせ", en: "Contact" }, lang)}
       className="fixed bottom-4 right-3 z-[45] flex flex-col gap-2.5 md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2"
     >
-      {site.wechat && (
-        <details className="group relative">
-          <summary className={`${btn} cursor-pointer list-none [&::-webkit-details-marker]:hidden`} aria-label="WeChat" title="WeChat">
-            <WeChatIcon />
-          </summary>
-          <div className="absolute bottom-0 right-14 w-56 border border-navy/15 bg-paper p-4 text-center shadow-xl md:bottom-auto md:top-1/2 md:-translate-y-1/2">
-            <p className="label text-navy">WeChat</p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/contact/wechat-qr.png" alt="WeChat QR code" width={200} height={200} className="mx-auto mt-2 h-auto w-44" />
-            <p className="mt-2 text-[0.8125rem] leading-snug text-navy/70">{tr({ ja: "WeChatでスキャンしてください", en: "Scan with WeChat" }, lang)}</p>
-            <a href={site.wechat} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[0.8125rem] text-vermilion underline">
-              {tr({ ja: "WeChatで開く", en: "Open in WeChat" }, lang)}
-            </a>
-          </div>
-        </details>
-      )}
-      {items.map((i) =>
-        i.ext ? (
-          <a key={i.label} href={i.href} target="_blank" rel="noopener noreferrer" className={btn} aria-label={i.label} title={i.label}>
-            {i.icon}
-          </a>
-        ) : (
-          <Link key={i.label} href={i.href} className={btn} aria-label={i.label} title={i.label}>
-            {i.icon}
-          </Link>
-        ),
-      )}
+      {items.map((i) => (
+        <a
+          key={i.label}
+          href={i.href}
+          {...(i.mail ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+          data-app={i.app}
+          data-qr={i.qr}
+          data-qr-name={i.qr ? i.label : undefined}
+          data-qr-scan={i.qr ? scan : undefined}
+          className={btn}
+          aria-label={i.label}
+          title={i.label}
+        >
+          {i.icon}
+        </a>
+      ))}
     </nav>
   );
 }

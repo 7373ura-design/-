@@ -42,6 +42,8 @@ for p in pages:
         body = re.search(r"<body[^>]*>(.*)</body>", t, re.S).group(1)
     body = re.sub(r'<script src="(site|js/nami)\.js"></script>', "", body)
     body = re.sub(r'src="(images/[^"]+)"', img, body)
+    # QR codes shown by the chat buttons: embed them directly
+    body = re.sub(r'data-qr="(images/[^"]+)"', lambda m: 'data-qr="' + (img(m) and images[m.group(1)]) + '"', body)
     body = re.sub(r'href="([^"]+)"', lambda m: link(m, p), body)
     meta[p] = {"title": htmllib.unescape(title), "lang": lang}
     templates.append(f'<template id="page:{p}">{body}</template>')

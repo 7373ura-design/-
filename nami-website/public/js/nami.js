@@ -115,6 +115,48 @@
     });
   }
 
+  /* ------------------------------------------------------- chat buttons */
+
+  // On a phone, open the app itself (LINE add-friend, WhatsApp chat); if it
+  // doesn't open, fall back to the web link, which also opens the app when
+  // installed. On a computer, LINE and WeChat show their QR code instead.
+  var touch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  var qrBox = null;
+  function closeQr() { if (qrBox) { qrBox.remove(); qrBox = null; } }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-app], a[data-qr]");
+    if (!a) { if (qrBox && !qrBox.contains(e.target)) closeQr(); return; }
+    if (!touch && a.getAttribute("data-qr")) {
+      e.preventDefault();
+      closeQr();
+      var r = a.getBoundingClientRect();
+      qrBox = document.createElement("div");
+      qrBox.style.cssText = "position:fixed;z-index:60;width:14rem;padding:1rem;text-align:center;background:#fcfbf8;color:#1e3a5c;border:1px solid rgba(30,58,92,.15);box-shadow:0 20px 25px -5px rgba(0,0,0,.15)";
+      qrBox.style.top = Math.max(12, Math.min(window.innerHeight - 300, r.top - 110)) + "px";
+      qrBox.style.right = (window.innerWidth - r.left + 12) + "px";
+      qrBox.innerHTML = '<p style="margin:0;font-size:.8rem;letter-spacing:.12em"></p><img alt="" width="176" height="176" style="display:block;margin:.5rem auto 0;width:11rem;height:auto"><p style="margin:.5rem 0 0;font-size:.8125rem;line-height:1.4;opacity:.75"></p>';
+      qrBox.querySelector("p").textContent = a.getAttribute("data-qr-name");
+      qrBox.querySelector("img").src = a.getAttribute("data-qr");
+      qrBox.querySelector("img").alt = a.getAttribute("data-qr-name") + " QR";
+      qrBox.querySelectorAll("p")[1].textContent = a.getAttribute("data-qr-scan");
+      document.body.appendChild(qrBox);
+      return;
+    }
+    var app = a.getAttribute("data-app");
+    if (touch && app) {
+      e.preventDefault();
+      var web = a.href, left = false;
+      var onHide = function () { if (document.hidden) left = true; };
+      document.addEventListener("visibilitychange", onHide);
+      window.location.href = app;
+      setTimeout(function () {
+        document.removeEventListener("visibilitychange", onHide);
+        if (!left && !document.hidden) window.open(web, "_blank", "noopener");
+      }, 1500);
+    }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeQr(); });
+
   /* ---------------------------------------------------------------- copy */
 
   document.addEventListener("click", function (e) {
