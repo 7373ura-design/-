@@ -62,7 +62,7 @@ export const brands: Brand[] = [
     },
     services: [],
     guides: [],
-    photo: { src: "/images/washi/village.jpg", alt: "Image: a Japanese storehouse and a modern pavilion in a garden of pines and stepping stones" },
+    photo: { src: "/images/stock/japan-street.jpg", alt: "Houses and apartment blocks along the streets of a residential district in Tokyo" },
   },
 ];
 
