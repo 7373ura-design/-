@@ -117,7 +117,7 @@ export function HomesView({ lang }: { lang: Lang }) {
       </Section>
 
       <Section id="process" kicker="HOW IT WORKS" title={{ en: "Designed by NAMI.\nBuilders found through Japan Homes.", ja: "デザインはNAMI、\n施工会社はジャパンホームズを通して。" }}>
-        <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber, washi, stone and fabric samples laid out with a floor plan" }]} />
+        <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber panels laid in a geometric pattern" }]} />
         <Steps items={site.steps} />
         <p className="mt-8">
           <Link href={localHref(lang, "/how-we-work")} className="label text-vermilion hover:underline">
@@ -131,9 +131,8 @@ export function HomesView({ lang }: { lang: Lang }) {
         <ImageStrip
           lang={lang}
           items={[
-            { src: "/images/stock/storage.jpg", alt: "Image: neat built-in timber storage with folded linen and baskets" },
-            { src: "/images/stock/tableware.jpg", alt: "Image: handmade ceramic tableware and a linen napkin on an oak table" },
-            { src: "/images/stock/moving.jpg", alt: "Image: moving boxes in a bright, empty new home" },
+            { src: "/images/stock/storage.jpg", alt: "Image: a tidy timber kitchen drawer with cutlery in its place" },
+            { src: "/images/stock/tableware.jpg", alt: "Image: stacked grey plates and a small bowl set on a table" },
           ]}
         />
       </Section>

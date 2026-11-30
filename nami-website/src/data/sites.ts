@@ -120,7 +120,7 @@ export const brandSites: BrandSite[] = [
     ],
     finder: [
       { worry: { en: "Our office doesn't fit how the team works", ja: "オフィスがチームの働き方に合っていない" }, to: S("office-design"), label: { en: "Office design", ja: "オフィスのデザイン" } },
-      { worry: { en: "Patients feel nervous in our clinic", ja: "患者さんがクリニックで緊張している" }, to: S("clinic-design"), label: { en: "Clinic design", ja: "クリニックのデザイン" } },
+      { worry: { en: "We want a clinic or salon people enjoy coming back to", ja: "また来たくなるクリニック・サロンにしたい" }, to: S("clinic-design"), label: { en: "Clinic design", ja: "クリニックのデザイン" } },
       { worry: { en: "We're opening a shop or café", ja: "お店やカフェを開きたい" }, to: S("retail-and-cafe-design"), label: { en: "Shops and cafés", ja: "お店・カフェ" } },
       { worry: { en: "We're a Japanese business opening in Australia", ja: "日本のお店・会社でオーストラリアに出店する" }, to: S("japanese-business-fit-outs"), label: { en: "Japanese business fit-outs", ja: "日本のお店・企業の出店" } },
       { worry: { en: "We like the design, but can't find a builder", ja: "デザインはいいけど、施工会社が見つからない" }, to: "/nami-works#partners", label: { en: "Partners and builders", ja: "パートナーと施工会社" } },
@@ -148,14 +148,14 @@ export const brandSites: BrandSite[] = [
     steps: [
       { title: { en: "Get in touch", ja: "お問い合わせ" }, line: { en: "Tell us who is moving, when, and what you are hoping for", ja: "どなたが、いつ頃、どんな暮らしを考えているかをお聞かせください" } },
       { title: { en: "Free first consultation", ja: "無料のご相談" }, line: { en: "In Sydney or online, in English or Japanese. We listen to what you are unsure about", ja: "シドニーで、またはオンラインで。日本語・英語で。気になっていることをうかがいます" } },
-      { title: { en: "What we can do, and the fee", ja: "内容と料金のご案内" }, line: { en: "If you would like more, we tell you what it covers and its fee before anything starts", ja: "その先をご希望の場合は、始める前に内容と料金をお知らせします" } },
+      { title: { en: "Your options", ja: "お手伝いの内容のご案内" }, line: { en: "If you would like more, we explain what we can do next", ja: "その先をご希望の場合は、次にできることをご案内します" } },
       { title: { en: "Research and report", ja: "調査とレポート" }, line: { en: "Visa options and the areas you are considering, in one report", ja: "ビザの種類と、気になる地域のことを1つのレポートに" } },
       { title: { en: "Your next step", ja: "次の一歩へ" }, line: { en: "We introduce Japanese specialists and real estate agents when you are ready", ja: "必要になったら、日本の専門家や不動産会社をご紹介します" } },
     ],
     faq: [
       {
         q: { en: "Can you buy or sell a home in Japan for me?", ja: "日本の家の売買をお願いできますか?" },
-        a: { en: "Not at the moment. For buying and selling, we introduce you to a real estate agent in Japan.", ja: "今は行っていません。売買は、日本の不動産会社におつなぎします。" },
+        a: { en: "We help you find the right way forward, together with real estate agents in Japan. For details, please get in touch.", ja: "日本の不動産会社と連携しながら、ご相談の内容に合わせてお手伝いの方法をご案内します。詳しくはお問い合わせください。" },
       },
       {
         q: { en: "Can you apply for my visa?", ja: "ビザの申請を代わりにしてもらえますか?" },
@@ -167,7 +167,7 @@ export const brandSites: BrandSite[] = [
       },
       {
         q: { en: "How much does it cost?", ja: "費用はいくらですか?" },
-        a: { en: "The first consultation is free. The visa explanation and area report are paid; we tell you what they cover and the fee before anything starts.", ja: "最初のご相談は無料です。ビザの種類のご説明と地域の調査レポートは有料で、始める前に内容と料金をお知らせします。" },
+        a: { en: "The first consultation is free. Beyond that, it depends on what you need, so please get in touch for details.", ja: "最初のご相談は無料です。その先の費用はご相談の内容によって変わるので、詳しくはお問い合わせください。" },
       },
     ],
   },

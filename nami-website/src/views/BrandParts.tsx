@@ -101,6 +101,34 @@ export function BrandSiteView({ lang, slug }: { lang: Lang; slug: string }) {
       />
 
       {slug === "nami-value" && (
+        <Section id="three" kicker="WHAT NAMI VALUE DOES" title={{ en: "Three ways\nwe help investors.", ja: "投資家のための、\n3つのお手伝い。" }} wide>
+          <ul className="mt-2 grid gap-4 md:grid-cols-3">
+            <li>
+              <Link href={localHref(lang, "/nami-value#due-diligence")} className="group block h-full border-t-2 border-vermilion bg-paper p-6 transition-colors hover:bg-beige">
+                <p className="label text-vermilion">01 · BEFORE YOU BUY</p>
+                <p className="title mt-3 text-[1.35rem] !leading-snug">{tr({ en: "Check before you buy", ja: "購入前の調査" }, lang)} →</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/75">{tr({ en: "Is this investment property a good one? We check the facts with Japan Homes.", ja: "その投資物件は本当にいい物件? ジャパンホームズと一緒に事実を確かめます。" }, lang)}</p>
+              </Link>
+            </li>
+            <li>
+              <Link href={localHref(lang, "/services/styling-for-sale-and-rent")} className="group block h-full border-t-2 border-vermilion bg-paper p-6 transition-colors hover:bg-beige">
+                <p className="label text-vermilion">02 · TO SELL OR RENT</p>
+                <p className="title mt-3 text-[1.35rem] !leading-snug">{tr({ en: "Styling to sell or rent", ja: "売る・貸すためのスタイリング" }, lang)} →</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/75">{tr({ en: "For owners: style and fix what counts, so it sells or rents sooner, on better terms.", ja: "お持ちの物件を、早く良い条件で売れる・貸せるように整えます。" }, lang)}</p>
+              </Link>
+            </li>
+            <li>
+              <Link href={localHref(lang, "/services/investor-turnkey-interiors")} className="group block h-full border-t-2 border-vermilion bg-paper p-6 transition-colors hover:bg-beige">
+                <p className="label text-vermilion">03 · FOR OVERSEAS OWNERS</p>
+                <p className="title mt-3 text-[1.35rem] !leading-snug">{tr({ en: "Turnkey interiors", ja: "海外オーナー向けおまかせ内装" }, lang)} →</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-navy/75">{tr({ en: "Bought in Australia from overseas? Furniture and fit-out, all arranged for you.", ja: "海外からオーストラリアの物件を買った方へ。家具から内装まで、まとめてお引き受けします。" }, lang)}</p>
+              </Link>
+            </li>
+          </ul>
+        </Section>
+      )}
+
+      {slug === "nami-value" && (
         <Section id="due-diligence" kicker="DUE DILIGENCE" title={{ en: "Check the facts\nbefore you buy.", ja: "買う前に、\n事実を確かめる。" }} intro={valueDD.intro}>
           <div className="mt-8 flex items-end gap-5 border-t border-vermilion/60 pt-5">
             <p className="title shrink-0 text-[3rem] !leading-none">{valueDD.numbers[0].value}</p>
@@ -150,7 +178,7 @@ export function BrandSiteView({ lang, slug }: { lang: Lang; slug: string }) {
 
 
       <Section id="process" kicker="HOW IT WORKS" title={{ en: "How it works.", ja: "進め方。" }}>
-        {slug !== "nami-japan" && <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber, washi, stone and fabric samples laid out with a floor plan" }]} />}
+        {slug !== "nami-japan" && <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber panels laid in a geometric pattern" }]} />}
         <Steps items={site.steps} />
       </Section>
 

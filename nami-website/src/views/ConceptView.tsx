@@ -55,7 +55,7 @@ export async function ConceptView({ lang, params }: ConceptProps & { lang: Lang 
         ]}
       />
       <SubNav lang={lang} back={{ href: "/nami-works#concepts", label: { en: "NAMI Works · All concepts", ja: "NAMI Works · デザイン事例一覧" } }} links={[]} />
-      <OverlayHero flush id="concept-h" eyebrow={c.kind} title={{ en: c.title, ja: c.title }} body={c.lead} image={c.cover} />
+      <OverlayHero flush id="concept-h" eyebrow={c.kind} title={{ en: c.title, ja: c.title }} body={c.lead} image={c.cover} caption={lang === "ja" ? "コンセプトデザイン · 3DパースとAIによるイメージ" : lang === "zh" ? "概念设计 · 3D效果图与AI示意图" : "CONCEPT DESIGN · 3D AND AI VISUALS"} />
 
       <Section id="brief" kicker="THE BRIEF" title={c.brief.title} intro={c.brief.body} />
 

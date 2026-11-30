@@ -87,6 +87,9 @@ export function CommercialView({ lang }: { lang: Lang }) {
       >
         <div className="mx-auto mb-14 max-w-3xl">
           <Steps items={meaningSteps} />
+          <p className="mt-6 text-[0.875rem] leading-relaxed text-navy/60">
+            <T ja="コンセプトデザインは、実際の施工例ではありません。画像は、NAMIのデザインをもとに3DパースやAIで作成したイメージです。" en="Concept designs are not completed projects. The images are 3D renders and AI-made visuals based on NAMI's designs." />
+          </p>
         </div>
         <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
           {concepts.map((c, i) => (
@@ -115,7 +118,7 @@ export function CommercialView({ lang }: { lang: Lang }) {
       >
         <Notes items={freeProposal} />
         <p className="mt-6 text-[1.0625rem]">
-          <T ja="詳しくは、メールかInstagram(@nami.studio_au)のDMでお気軽にどうぞ。" en="Want the details? Email us or DM @nami.studio_au." />
+          <T ja="詳しくは、お気軽にお問い合わせください。" en="Want the details? Just get in touch." />
         </p>
       </Section>
 
@@ -140,9 +143,8 @@ export function CommercialView({ lang }: { lang: Lang }) {
         <ImageStrip
           lang={lang}
           items={[
-            { src: "/images/stock/storage.jpg", alt: "Image: neat built-in timber storage with baskets" },
-            { src: "/images/stock/restaurant.jpg", alt: "Image: tableware set out along a timber counter" },
-            { src: "/images/stock/moving.jpg", alt: "Image: moving boxes in a bright, empty space" },
+            { src: "/images/stock/storage.jpg", alt: "Image: a tidy timber kitchen drawer with cutlery in its place" },
+            { src: "/images/stock/restaurant.jpg", alt: "Image: a Japanese restaurant counter with the chef at work" },
           ]}
         />
       </Section>
@@ -151,7 +153,7 @@ export function CommercialView({ lang }: { lang: Lang }) {
       </Section>
 
       <Section id="process" kicker="HOW IT WORKS" title={{ en: "Designed by NAMI.\nBuilders arranged for you.", ja: "デザインはNAMI、\n施工会社も手配。" }}>
-        <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber, washi, stone and fabric samples laid out with a floor plan" }]} />
+        <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber panels laid in a geometric pattern" }]} />
         <Steps items={commercialSteps} />
       </Section>
 

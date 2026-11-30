@@ -92,7 +92,10 @@ export async function ServiceView({ lang, params }: SlugProps & { lang: Lang }) 
         <section className="section-rule" aria-label={tr({ ja: "NAMIの事例", en: "NAMI's work" }, lang)}>
           <Container className="py-16 md:py-20">
           {s.hero && (
-            <p className="kicker mb-6">{tr({ en: s.concept ? "NAMI'S WORK · CONCEPT DESIGN" : "NAMI'S WORK", ja: s.concept ? "NAMIの事例 · コンセプトデザイン" : "NAMIの事例" }, lang)}</p>
+            <>
+              <p className="kicker mb-6">{tr({ en: s.concept ? "NAMI'S WORK · CONCEPT DESIGN" : "NAMI'S WORK", ja: s.concept ? "NAMIの事例 · コンセプトデザイン" : "NAMIの事例" }, lang)}</p>
+              {s.concept && <p className="-mt-3 mb-6 text-[0.875rem] text-navy/60">{tr({ en: "Concept designs are not completed projects. The images are 3D renders and AI-made visuals based on NAMI's designs.", ja: "コンセプトデザインは、実際の施工例ではありません。画像は、NAMIのデザインをもとに3DパースやAIで作成したイメージです。" }, lang)}</p>}
+            </>
           )}
           <div className="grid gap-4 sm:grid-cols-2">
             {(s.hero ? s.photos : s.photos.slice(1)).map((p) => (

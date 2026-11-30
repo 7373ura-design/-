@@ -198,7 +198,7 @@ export const services: Service[] = [
       ja: "不動産会社、会計事務所、法律事務所、移民エージェント、IT企業、日本企業のオーストラリア拠点に。3Dパースまでの無料デザイン提案と、ジャパンホームズを通した施工会社の手配。",
     },
     worries: [
-      { worry: { en: "Clients feel nervous when they visit.", ja: "来客が緊張してしまう。" }, help: { en: "A reception that feels like a welcome.", ja: "迎え入れるような受付に。" } },
+      { worry: { en: "We want visitors to feel welcome from the door.", ja: "来客に、入った瞬間から心地よく感じてほしい。" }, help: { en: "A reception that feels like a welcome.", ja: "迎え入れるような受付に。" } },
       { worry: { en: "Hard to focus.", ja: "集中しにくい。" }, help: { en: "Light, acoustics and quiet corners.", ja: "光、音、静かな場所の計画を。" } },
       { worry: { en: "Staff don't stay.", ja: "人が定着しない。" }, help: { en: "A workplace people want to come to.", ja: "来たくなる職場に。" } },
     ],
@@ -212,7 +212,7 @@ export const services: Service[] = [
       en: "For example: a warm oak reception with a bench by the window, frosted-glass meeting rooms that stay bright and private, or desks facing the light.",
       ja: "例えば:窓辺にベンチのある温かなオークの受付、明るさとプライバシーを両立するすりガラスの打ち合わせ室、光に向かって並ぶデスク。",
     },
-    hero: { src: "/images/stock/office.jpg", alt: "Image: a calm office with light timber furniture and plants" },
+    hero: { src: "/images/stock/office.jpg", alt: "Image: a bright, minimal office with a timber desk and plants" },
     photos: [
       C("engawa-office", "01-reception", "Engawa Office sample concept (3D render): a modern reception with an oak desk"),
       C("engawa-office", "02-meeting", "Engawa Office sample concept (3D render): a meeting room behind frosted glass"),
@@ -245,7 +245,7 @@ export const services: Service[] = [
       en: "For example: round washi paper lanterns, indigo fabric with the seigaiha wave pattern, or sudare bamboo blinds that soften the view from the street.",
       ja: "例えば:丸い和紙の提灯、青海波(せいがいは)模様の藍色の布、通りからの視線をやわらげる簾(すだれ)。",
     },
-    hero: { src: "/images/stock/clinic.jpg", alt: "Image: a calm clinic waiting room with timber walls" },
+    hero: { src: "/images/stock/clinic.jpg", alt: "Image: a clean, bright dental treatment room" },
     photos: [
       C("sunrise-and-waves", "03-sunrise-room", "Sunrise & Waves concept: a treatment room with a washi lantern"),
       C("sunrise-and-waves", "02-reception", "Sunrise & Waves concept: reception with a hanging scroll"),
@@ -278,13 +278,9 @@ export const services: Service[] = [
       en: "For example: fabric waves across the ceiling, a timber counter with a hanging scroll behind it, or soft lighting that makes customers linger.",
       ja: "例えば:天井に揺れる布の波、掛け軸を背にした木のカウンター、つい長居したくなるやわらかな照明。",
     },
-    hero: { src: "/images/stock/cafe.jpg", alt: "Image: a small bright café with a timber counter" },
-    photos: [
-      C("sunrise-and-waves", "01-lounge", "Sunrise & Waves concept: lounge with fabric waves across the ceiling"),
-      C("sunrise-and-waves", "02-reception", "Sunrise & Waves concept: a timber reception counter"),
-    ],
+    hero: { src: "/images/stock/cafe.jpg", alt: "Image: a café and shop with a concrete floor, bicycles and a menu board" },
+    photos: [],
     guides: ["office-fit-out-steps"],
-    concept: true,
   },
   {
     slug: "hinoki-baths",
@@ -373,7 +369,7 @@ export const services: Service[] = [
       en: "For example: a ramen counter in hinoki with a noren curtain at the door, a calm salon with washi lighting, or an office that feels familiar to staff from Japan.",
       ja: "例えば:入口に暖簾をかけた檜のラーメンカウンター、和紙の照明の落ち着いたサロン、日本から来た社員がなじめるオフィス。",
     },
-    hero: { src: "/images/stock/restaurant.jpg", alt: "Image: a Japanese restaurant with a timber counter and paper lanterns" },
+    hero: { src: "/images/stock/restaurant.jpg", alt: "Image: a Japanese restaurant counter with the chef at work" },
     photos: [
       C("sunrise-and-waves", "02-reception", "Sunrise & Waves concept: a timber reception counter with a hanging scroll"),
       C("sunrise-and-waves", "01-lounge", "Sunrise & Waves concept: a calm lounge"),

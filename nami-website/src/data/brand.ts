@@ -144,5 +144,5 @@ export const launchOffer = {
     { title: { en: "Up to two rounds of revisions", ja: "修正は2回まで" }, line: { en: "We refine the design together", ja: "一緒にデザインを整えます" } },
     { title: { en: "Builder search & quotes arranged", ja: "施工会社探しと見積もりの手配" }, line: { en: "Reliable builders, arranged for you", ja: "信頼できる施工会社を、こちらで手配します" } },
   ],
-  cta: { en: "Want the details? Email us or DM @nami.studio_au.", ja: "詳しくは、メールかInstagram(@nami.studio_au)のDMでお気軽にどうぞ。" },
+  cta: { en: "Want the details? Just get in touch.", ja: "詳しくは、お気軽にお問い合わせください。" },
 };
