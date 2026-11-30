@@ -132,7 +132,10 @@ export function BrandSiteView({ lang, slug }: { lang: Lang; slug: string }) {
             <p className="title shrink-0 text-[3rem] !leading-none">{valueDD.numbers[0].value}</p>
             <p className="text-[0.9375rem] leading-relaxed text-navy/75">{tr(valueDD.numbers[0].label, lang)}</p>
           </div>
+          <h3 className="title mt-12 text-[1.35rem]">{tr({ en: "What we check", ja: "調べること" }, lang)}</h3>
           <Notes items={valueDD.items} />
+          <h3 className="title mt-12 text-[1.35rem]">{tr({ en: "How far we help", ja: "どこまでお手伝いするか" }, lang)}</h3>
+          <Steps items={valueDD.scope} />
           <p className="mt-6 text-[0.9375rem] leading-relaxed text-navy/60">{tr(valueDD.note, lang)}</p>
         </Section>
       )}

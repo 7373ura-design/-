@@ -323,6 +323,16 @@ export const valueDD = {
     { title: { en: "Risks", ja: "リスク" }, line: { en: "Delays in building or selling, falling prices and exchange rates, and what happens if things go the wrong way.", ja: "工事や販売の遅れ、価格の下落、為替。悪いほうに転んだときにどうなるかも試算します。" } },
     { title: { en: "Value interiors can add", ja: "内装で上げられる価値" }, line: { en: "From NAMI's side: what to change so it rents or sells sooner, on better terms.", ja: "NAMIの視点で、どこを直せば早く、良い条件で貸せる・売れるか。" } },
   ],
+  /** How far the support goes, in order. */
+  scope: [
+    { title: { en: "Gather the documents", ja: "資料を集めて読む" }, line: { en: "Brochures, price lists, plans, contracts and figures from the seller or developer, read line by line.", ja: "売主や開発会社のパンフレット、価格表、図面、契約書の案、収支の資料を取り寄せ、一つずつ読み込みます。" } },
+    { title: { en: "Check them against public data", ja: "公開データと照らし合わせる" }, line: { en: "Recent sales and listings nearby, population and housing figures, and building costs.", ja: "周りの成約・売り出し中の物件、人口や住宅の統計、建築費の相場と比べます。" } },
+    { title: { en: "Ask and record the answers", ja: "質問して、答えを記録する" }, line: { en: "We send questions on anything unclear and keep their written answers.", ja: "わからない点は売主・開発会社に質問し、回答を書面で残します。" } },
+    { title: { en: "Run the numbers", ja: "数字を試算する" }, line: { en: "Rent, sale price, costs and loans, and what happens if prices fall or things are delayed.", ja: "家賃、売値、費用、ローン。価格が下がったときや、遅れたときにどうなるかまで。" } },
+    { title: { en: "A report in Japanese or English", ja: "日本語・英語のレポート" }, line: { en: "Confirmed facts, the seller's claims, estimates, risks and what is still unconfirmed, kept apart, and explained to you in person or online.", ja: "確かめられた事実、先方の説明、試算、リスク、まだ確認できていないことを分けてまとめ、対面かオンラインでご説明します。" } },
+    { title: { en: "Introductions to specialists", ja: "専門家へのおつなぎ" }, line: { en: "For contracts, tax and loans, we introduce lawyers, accountants and brokers.", ja: "契約書、税金、ローンのことは、弁護士・会計士・ブローカーをご紹介します。" } },
+    { title: { en: "After you buy", ja: "買ったあとも" }, line: { en: "Interiors, furniture and getting it ready to rent or sell, with NAMI Value.", ja: "内装、家具、貸す・売る準備まで、そのままNAMI Valueでお手伝いします。" } },
+  ],
   note: {
     en: "This research gathers the facts for your decision. It is not a valuation or financial advice; for the final decision, talk to your accountant, lawyer or other advisers as needed.",
     ja: "この調査は、購入を判断するための材料をそろえるものです。物件の査定や投資の助言ではありません。最終的な判断は、必要に応じて会計士や弁護士などの専門家とご相談ください。",
