@@ -61,6 +61,7 @@ router = """
   d.setAttribute("data-lang", PAGES[page].lang); d.lang = PAGES[page].lang === "ja" ? "ja" : "en-AU";
   document.title = PAGES[page].title;
   window.NAMI_AT = q.at || "";
+  window.NAMI_OFF = parseInt(q.off || "0", 10) || 0;
   window.addEventListener("hashchange", function(){ location.reload(); });
 })();
 """
