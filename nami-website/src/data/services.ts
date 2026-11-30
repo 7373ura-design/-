@@ -194,8 +194,8 @@ export const services: Service[] = [
     title: { en: "Office design", ja: "オフィスのデザイン" },
     line: { en: "Offices your team enjoys and clients remember.", ja: "社員が心地よく、お客様の記憶に残るオフィスを。" },
     lead: {
-      en: "For real estate agencies, accounting and law firms, migration agents, IT companies and the Australian offices of Japanese companies. A free design proposal up to 3D renders, with builders arranged through Japan Homes.",
-      ja: "不動産会社、会計事務所、法律事務所、移民エージェント、IT企業、日本企業のオーストラリア拠点に。3Dパースまでの無料デザイン提案と、ジャパンホームズを通した施工会社の手配。",
+      en: "For real estate agencies, accounting and law firms, migration agents, IT companies and the Australian offices of Japanese companies. A free design proposal up to 3D renders, with builders arranged for you.",
+      ja: "不動産会社、会計事務所、法律事務所、移民エージェント、IT企業、日本企業のオーストラリア拠点に。3Dパースまでの無料デザイン提案と、施工会社の手配。",
     },
     worries: [
       { worry: { en: "We want visitors to feel welcome from the door.", ja: "来客に、入った瞬間から心地よく感じてほしい。" }, help: { en: "A reception that feels like a welcome.", ja: "迎え入れるような受付に。" } },
@@ -206,7 +206,7 @@ export const services: Service[] = [
       { title: { en: "Layout", ja: "レイアウト" }, line: { en: "Two to three options to compare", ja: "比べられる2〜3案" } },
       { title: { en: "3D renders", ja: "3Dパース" }, line: { en: "See it before it's built", ja: "完成前に空間を確認" } },
       { title: { en: "Furniture list", ja: "家具リスト" }, line: { en: "Desks, seating and storage", ja: "デスク、椅子、収納" } },
-      { title: { en: "Builder quotes", ja: "施工会社の見積もり" }, line: { en: "Arranged through Japan Homes", ja: "ジャパンホームズを通して手配" } },
+      { title: { en: "Builder quotes", ja: "施工会社の見積もり" }, line: { en: "Arranged for you", ja: "こちらで手配" } },
     ],
     ideas: {
       en: "For example: a warm oak reception with a bench by the window, frosted-glass meeting rooms that stay bright and private, or desks facing the light.",
@@ -239,7 +239,7 @@ export const services: Service[] = [
       { title: { en: "Reception and waiting", ja: "受付・待合" }, line: { en: "A calm first impression", ja: "落ち着いた第一印象" } },
       { title: { en: "Treatment rooms", ja: "施術室" }, line: { en: "Privacy, light and storage", ja: "プライバシー、光、収納" } },
       { title: { en: "3D renders", ja: "3Dパース" }, line: { en: "See it before it's built", ja: "完成前に空間を確認" } },
-      { title: { en: "Builder quotes", ja: "施工会社の見積もり" }, line: { en: "Arranged through Japan Homes", ja: "ジャパンホームズを通して手配" } },
+      { title: { en: "Builder quotes", ja: "施工会社の見積もり" }, line: { en: "Arranged for you", ja: "こちらで手配" } },
     ],
     ideas: {
       en: "For example: round washi paper lanterns, indigo fabric with the seigaiha wave pattern, or sudare bamboo blinds that soften the view from the street.",
@@ -266,13 +266,13 @@ export const services: Service[] = [
     worries: [
       { worry: { en: "Is this the right space?", ja: "この物件で大丈夫?" }, help: { en: "A quick design before you sign the lease.", ja: "契約前に、すぐにデザインを。" } },
       { worry: { en: "Customers don't stay.", ja: "お客様が長居しない。" }, help: { en: "Flow, seating and light planned together.", ja: "動線、席、光をまとめて計画。" } },
-      { worry: { en: "We need to open soon.", ja: "早くオープンしたい。" }, help: { en: "Builders arranged through Japan Homes.", ja: "施工会社をジャパンホームズを通して手配。" } },
+      { worry: { en: "We need to open soon.", ja: "早くオープンしたい。" }, help: { en: "We arrange the builders.", ja: "施工会社を手配します。" } },
     ],
     include: [
       { title: { en: "Customer flow", ja: "お客様の動線" }, line: { en: "Entry, display, counter and seating", ja: "入口、陳列、カウンター、席" } },
       { title: { en: "Brand and mood", ja: "ブランドと雰囲気" }, line: { en: "Japandi, modern, coastal or your own", ja: "ジャパンディ、モダン、コースタルなど" } },
       { title: { en: "3D renders", ja: "3Dパース" }, line: { en: "See it before it's built", ja: "完成前に空間を確認" } },
-      { title: { en: "Builder quotes", ja: "施工会社の見積もり" }, line: { en: "Arranged through Japan Homes", ja: "ジャパンホームズを通して手配" } },
+      { title: { en: "Builder quotes", ja: "施工会社の見積もり" }, line: { en: "Arranged for you", ja: "こちらで手配" } },
     ],
     ideas: {
       en: "For example: fabric waves across the ceiling, a timber counter with a hanging scroll behind it, or soft lighting that makes customers linger.",
@@ -351,13 +351,13 @@ export const services: Service[] = [
     title: { en: "Fit-outs for Japanese businesses opening in Australia", ja: "日本のお店・企業のオーストラリア出店" },
     line: { en: "Restaurants, cafés, salons and offices: we bridge Japan and Australia.", ja: "飲食店、カフェ、サロン、オフィス。日本とオーストラリアの橋渡しを。" },
     lead: {
-      en: "Japanese food and brands are growing in Australia. For Japanese restaurants, cafés, salons and companies opening here, we design the space in Japanese and English, keep your brand's feel, and arrange local licensed builders through Japan Homes' connections.",
-      ja: "オーストラリアでは日本の食やブランドが広がっています。日本の飲食店、カフェ、サロン、企業の出店に、日本語と英語でデザインを進め、ブランドらしさを守りながら、ジャパンホームズのつながりで現地のライセンスを持つ施工会社を手配します。",
+      en: "Japanese food and brands are growing in Australia. For Japanese restaurants, cafés, salons and companies opening here, we design the space in Japanese and English, keep your brand's feel, and arrange local licensed builders.",
+      ja: "オーストラリアでは日本の食やブランドが広がっています。日本の飲食店、カフェ、サロン、企業の出店に、日本語と英語でデザインを進め、ブランドらしさを守りながら、現地のライセンスを持つ施工会社を手配します。",
     },
     worries: [
       { worry: { en: "We don't know how things work here.", ja: "現地のやり方がわからない。" }, help: { en: "We explain each step in Japanese.", ja: "日本語で一つずつご説明します。" } },
       { worry: { en: "Will it still feel like our brand?", ja: "ブランドらしさは保てる?" }, help: { en: "We keep your look, adjusted to Australian rules and customers.", ja: "雰囲気はそのまま、現地のルールとお客様に合わせて。" } },
-      { worry: { en: "Finding builders from Japan.", ja: "日本から施工会社を探すのは難しい。" }, help: { en: "Licensed builders arranged through Japan Homes.", ja: "ジャパンホームズを通して、ライセンスを持つ施工会社を手配。" } },
+      { worry: { en: "Finding builders from Japan.", ja: "日本から施工会社を探すのは難しい。" }, help: { en: "We arrange licensed builders.", ja: "ライセンスを持つ施工会社を手配。" } },
     ],
     include: [
       { title: { en: "Site and lease check", ja: "物件の確認" }, line: { en: "A quick layout before you sign", ja: "契約前に簡単なレイアウトを" } },

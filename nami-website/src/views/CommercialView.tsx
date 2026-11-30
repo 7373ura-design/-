@@ -24,13 +24,13 @@ export function commercialMetadata(lang: Lang): Metadata {
     ? {
         title: "NAMI Works｜オフィス・店舗のインテリアデザイン シドニー",
         description:
-          "シドニー拠点のNAMIによる、オフィス・クリニック・お店・カフェのジャパンディデザイン。3Dパースと概算予算までのデザイン提案は無料。施工会社はパートナーのジャパンホームズを通して手配します。",
+          "シドニー拠点のNAMIによる、オフィス・クリニック・お店・カフェのジャパンディデザイン。3Dパースと概算予算までのデザイン提案は無料。施工会社の手配までお手伝いします。",
         alternates: alternates(lang, "/nami-works"),
       }
     : {
         title: "NAMI Works | Office & Shop Interior Design in Sydney",
         description:
-          "Japandi interior design for offices, clinics, shops and cafés in Sydney. A free design proposal with 3D renders and a budget estimate; licensed builders arranged through our partner Japan Homes.",
+          "Japandi interior design for offices, clinics, shops and cafés in Sydney. A free design proposal with 3D renders and a budget estimate; licensed builders arranged for you.",
         alternates: alternates(lang, "/nami-works"),
       };
 }
@@ -112,8 +112,8 @@ export function CommercialView({ lang }: { lang: Lang }) {
         kicker="TO CELEBRATE NAMI'S LAUNCH"
         title={{ en: "A free design proposal\nfor 10 businesses.", ja: "10社限定、\nデザイン提案を無料で。" }}
         intro={{
-          en: "To celebrate our opening, we're offering a free design proposal to only 10 shops and offices. Most studios stop at a consultation and a floor plan. Ours goes all the way to 3D renders, a furniture list and builder quotes, free when the build is arranged through NAMI and Japan Homes.",
-          ja: "オープンを記念して、お店・オフィス10社限定で、デザインの提案を無料でお引き受けします。多くの会社は、無料の範囲が相談と間取り図まで。NAMIは3Dパース、家具リスト、施工会社の見積もりまで無料でご提案します(NAMIとジャパンホームズを通して施工会社を手配する場合)。",
+          en: "To celebrate our opening, we're offering a free design proposal to only 10 shops and offices. Most studios stop at a consultation and a floor plan. Ours goes all the way to 3D renders, a furniture list and builder quotes, free when NAMI arranges the builder.",
+          ja: "オープンを記念して、お店・オフィス10社限定で、デザインの提案を無料でお引き受けします。多くの会社は、無料の範囲が相談と間取り図まで。NAMIは3Dパース、家具リスト、施工会社の見積もりまで無料でご提案します(NAMIが施工会社を手配する場合)。",
         }}
       >
         <Notes items={freeProposal} />
@@ -153,7 +153,6 @@ export function CommercialView({ lang }: { lang: Lang }) {
       </Section>
 
       <Section id="process" kicker="HOW IT WORKS" title={{ en: "Designed by NAMI.\nBuilders arranged for you.", ja: "デザインはNAMI、\n施工会社も手配。" }}>
-        <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber panels laid in a geometric pattern" }]} />
         <Steps items={commercialSteps} />
       </Section>
 

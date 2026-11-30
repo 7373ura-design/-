@@ -178,7 +178,6 @@ export function BrandSiteView({ lang, slug }: { lang: Lang; slug: string }) {
 
 
       <Section id="process" kicker="HOW IT WORKS" title={{ en: "How it works.", ja: "進め方。" }}>
-        {slug !== "nami-japan" && <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber panels laid in a geometric pattern" }]} />}
         <Steps items={site.steps} />
       </Section>
 

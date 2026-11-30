@@ -523,7 +523,6 @@ export function ImageStrip({ lang, items }: { lang: Lang; items: { src: string; 
       {items.map((p) => (
         <div key={p.src} className={`relative overflow-hidden bg-beige ${items.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"}`}>
           <Image src={p.src} alt={p.alt} fill sizes={items.length === 1 ? "(min-width:768px) 60vw, 90vw" : "(min-width:640px) 30vw, 90vw"} className="object-cover" />
-          <span className="label absolute bottom-2 right-2 bg-cream/85 px-2 py-0.5 text-[0.6875rem] text-navy/70">{tr({ en: "IMAGE", ja: "イメージ" }, lang)}</span>
         </div>
       ))}
     </div>

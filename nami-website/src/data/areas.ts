@@ -8,8 +8,8 @@ export const areas: Area[] = [
     slug: "sydney",
     name: { en: "Sydney", ja: "シドニー" },
     lead: {
-      en: "Sydney is our home base. We visit your home, office or shop in person, and arrange licensed builders across the city through Japan Homes' 20+ years of connections.",
-      ja: "シドニーはNAMIの拠点です。ご自宅やオフィス、お店に直接うかがい、ジャパンホームズとの20年以上のつながりを通して、シドニー各地でライセンスを持つ施工会社を手配します。",
+      en: "Sydney is our home base. We visit your home, office or shop in person, and arrange licensed builders across the city.",
+      ja: "シドニーはNAMIの拠点です。ご自宅やオフィス、お店に直接うかがい、シドニー各地でライセンスを持つ施工会社を手配します。",
     },
     how: [
       { title: { en: "In person", ja: "直接お伺い" }, line: { en: "Site visits, measure-ups and meetings", ja: "現地確認、採寸、打ち合わせ" } },
@@ -21,13 +21,13 @@ export const areas: Area[] = [
     slug: "melbourne",
     name: { en: "Melbourne", ja: "メルボルン" },
     lead: {
-      en: "We design homes in Melbourne, working online and visiting when the project needs it. Builders are arranged through Japan Homes' connections.",
-      ja: "メルボルンの住まいもデザインしています。オンラインを中心に、必要に応じて現地にうかがいます。施工会社はジャパンホームズのつながりで手配します。",
+      en: "We design homes in Melbourne, working online and visiting when the project needs it. We arrange the builders.",
+      ja: "メルボルンの住まいもデザインしています。オンラインを中心に、必要に応じて現地にうかがいます。施工会社はこちらで手配します。",
     },
     how: [
       { title: { en: "Online first", ja: "オンライン中心" }, line: { en: "Meetings by video call, design from photos and plans", ja: "ビデオ通話での打ち合わせ、写真や図面からのデザイン" } },
       { title: { en: "Visits when needed", ja: "必要に応じて訪問" }, line: { en: "We'll talk about it case by case", ja: "個別にご相談ください" } },
-      { title: { en: "Builders arranged", ja: "施工会社の手配" }, line: { en: "Through Japan Homes' connections", ja: "ジャパンホームズのつながりで" } },
+      { title: { en: "Builders arranged", ja: "施工会社の手配" }, line: { en: "Licensed builders, arranged for you", ja: "ライセンスを持つ施工会社を手配" } },
     ],
   },
   {

@@ -56,7 +56,7 @@ export const brandSites: BrandSite[] = [
       { title: { en: "Get in touch", ja: "お問い合わせ" }, line: { en: "LINE, WeChat, WhatsApp, Instagram or email, in English, Japanese or Chinese", ja: "LINE、WeChat、WhatsApp、Instagram、メールから。日本語・英語・中国語で" } },
       { title: { en: "Free first consultation", ja: "無料のご相談" }, line: { en: "We listen to how you live, what you like and your budget", ja: "暮らし方、お好み、ご予算をうかがいます" } },
       { title: { en: "Quote and design", ja: "お見積もりとデザイン" }, line: { en: "A clear quote, then layout, colours, materials, lighting and furniture", ja: "わかりやすいお見積もりのあと、レイアウト、色、素材、照明、家具まで" } },
-      { title: { en: "Builders arranged through Japan Homes", ja: "ジャパンホームズを通して施工会社を手配" }, line: { en: "Licensed builders from Japan Homes' network; we check the work matches the design", ja: "ジャパンホームズのつながりから、ライセンスを持つ施工会社を。デザイン通りか確認します" } },
+      { title: { en: "Builders arranged", ja: "施工会社を手配" }, line: { en: "Licensed builders; we check the work matches the design", ja: "ライセンスを持つ施工会社を。デザイン通りか確認します" } },
       { title: { en: "After you move in", ja: "住み始めてから" }, line: { en: "Storage, tableware, moving day and anything that comes up later", ja: "収納、器、引っ越し、そのあとの困りごとまで" } },
     ],
     faq: [], // NAMI Home uses the main homes FAQ
@@ -85,7 +85,7 @@ export const brandSites: BrandSite[] = [
       { title: { en: "Research", ja: "調査" }, line: { en: "Documents, public data, questions to the seller, and the numbers, with Japan Homes", ja: "資料、公開データ、売主への質問、数字の試算。ジャパンホームズと一緒に" } },
       { title: { en: "Report and talk it through", ja: "レポートとご説明" }, line: { en: "Facts, claims, estimates and risks kept apart, in Japanese or English", ja: "事実、先方の説明、試算、リスクを分けて。日本語・英語で" } },
       { title: { en: "Your decision", ja: "購入の判断" }, line: { en: "You decide, with your accountant or lawyer as needed; we introduce them if you need", ja: "必要に応じて会計士・弁護士と。ご紹介もできます" } },
-      { title: { en: "Ready to rent or sell", ja: "貸す・売る準備" }, line: { en: "Interiors, furniture and styling by NAMI; builders arranged through Japan Homes", ja: "内装、家具、スタイリングはNAMIが。施工会社はジャパンホームズを通して" } },
+      { title: { en: "Ready to rent or sell", ja: "貸す・売る準備" }, line: { en: "Interiors, furniture and styling by NAMI; builders arranged for you", ja: "内装、家具、スタイリングはNAMIが。施工会社もこちらで手配" } },
     ],
     faq: [
       {

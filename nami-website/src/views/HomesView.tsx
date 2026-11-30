@@ -116,8 +116,7 @@ export function HomesView({ lang }: { lang: Lang }) {
         </p>
       </Section>
 
-      <Section id="process" kicker="HOW IT WORKS" title={{ en: "Designed by NAMI.\nBuilders found through Japan Homes.", ja: "デザインはNAMI、\n施工会社はジャパンホームズを通して。" }}>
-        <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber panels laid in a geometric pattern" }]} />
+      <Section id="process" kicker="HOW IT WORKS" title={{ en: "How it works.", ja: "進め方。" }}>
         <Steps items={site.steps} />
         <p className="mt-8">
           <Link href={localHref(lang, "/how-we-work")} className="label text-vermilion hover:underline">
