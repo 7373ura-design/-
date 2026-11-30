@@ -311,7 +311,7 @@ export function AboutView({ lang }: { lang: Lang }) {
         id="about-h"
         eyebrow={{ en: "About NAMI · Interior Design · Sydney", ja: "NAMIについて · インテリアデザイン · シドニー" }}
         title={{ en: "Why choose NAMI?", ja: "NAMIが選ばれる理由。" }}
-        body={{ en: "More than design. For the long run. From Japan. Qualified. Backed by Japan Homes.", ja: "デザイン以上のことを。長いお付き合いを。日本から。確かな資格。ジャパンホームズのバックアップ。" }}
+        body={{ en: "Qualified. Supported by Japan Homes. Style, economics and integrity, always with your home's value in mind.", ja: "確かな資格。ジャパンホームズのサポート。スタイル、経済性、誠実さ。いつも住まいの価値まで考えて。" }}
         image={{ src: "/images/portfolio/old-meets-new/02.jpg", alt: "Old Meets New by NAMI: an entry with timber slat screens" }}
         links={[
           { href: "#story", label: { en: "Our story", ja: "NAMIの想い" } },
@@ -366,7 +366,7 @@ export function AboutView({ lang }: { lang: Lang }) {
         </ul>
       </Section>
 
-      <Section id="numbers" kicker="IN NUMBERS" title={{ en: "Backed by Japan Homes.", ja: "ジャパンホームズのバックアップ。" }} wide>
+      <Section id="numbers" kicker="IN NUMBERS" title={{ en: "Supported by Japan Homes.", ja: "ジャパンホームズのサポート。" }} wide>
         <Numbers items={numbers} note={{ en: "Japan Homes figures are our partner's own. NAMI and Japan Homes do not do building work themselves; we arrange licensed builders.", ja: "ジャパンホームズの数字は、パートナーの実績です。NAMIもジャパンホームズも自社で工事はせず、ライセンスを持つ施工会社を手配します。" }} />
       </Section>
 
@@ -399,8 +399,8 @@ export function WorriesView({ lang }: { lang: Lang }) {
         kicker="HOW WE WORK"
         title={{ en: "No worry\nis too small.", ja: "どんな小さな悩みも、\nご相談ください。" }}
         lead={{
-          en: "Wherever you are, tell us where you're stuck. We'll solve it with you, one step at a time. Through 20+ years of trusted connections, we can bring in the right people.",
-          ja: "今どの段階でも、困っていることを教えてください。一歩ずつ、一緒に解決します。20年以上の信頼のつながりで、ぴったりの人をご紹介できます。",
+          en: "Still looking, just bought, or living in a home that doesn't feel right. Wherever you are, tell us where you're stuck. We'll solve it with you, one step at a time, with the right people from 20+ years of trusted connections.",
+          ja: "探している途中でも、買ったばかりでも、住んでいる家がしっくりこなくても。今どの段階でも、困っていることを教えてください。20年以上の信頼のつながりから、ぴったりの人と一緒に、一歩ずつ解決します。",
         }}
       >
         <nav className="mt-8 flex flex-wrap gap-2" aria-label={tr({ ja: "段階", en: "Stages" }, lang)}>
