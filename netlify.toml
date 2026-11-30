@@ -8,5 +8,4 @@
 [build.environment]
   NODE_VERSION = "22"
   # The site's own address, used in share previews and the sitemap.
-  # Change to the real domain once it is connected.
-  NEXT_PUBLIC_SITE_URL = "https://studio-nami.netlify.app"
+  NEXT_PUBLIC_SITE_URL = "https://nami-studio.com.au"
