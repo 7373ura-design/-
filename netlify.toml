@@ -1,0 +1,10 @@
+# Netlify: builds the NAMI website in nami-website/ (Next.js; Netlify adds its
+# Next.js support automatically). Pushing to the production branch updates the
+# site; other branches get their own preview addresses.
+[build]
+  base = "nami-website"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
