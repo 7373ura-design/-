@@ -126,7 +126,8 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-app], a[data-qr]");
     if (!a) { if (qrBox && !qrBox.contains(e.target)) closeQr(); return; }
-    if (!touch && a.getAttribute("data-qr")) {
+    var phoneQr = touch && a.getAttribute("data-qr-phone");
+    if ((!touch && a.getAttribute("data-qr")) || phoneQr) {
       e.preventDefault();
       closeQr();
       var r = a.getBoundingClientRect();
@@ -138,7 +139,17 @@
       qrBox.querySelector("p").textContent = a.getAttribute("data-qr-name");
       qrBox.querySelector("img").src = a.getAttribute("data-qr");
       qrBox.querySelector("img").alt = a.getAttribute("data-qr-name") + " QR";
-      qrBox.querySelectorAll("p")[1].textContent = a.getAttribute("data-qr-scan");
+      qrBox.querySelectorAll("p")[1].textContent = phoneQr ? a.getAttribute("data-qr-phone") : a.getAttribute("data-qr-scan");
+      if (phoneQr) {
+        qrBox.style.right = "4.5rem";
+        qrBox.style.top = "auto";
+        qrBox.style.bottom = "1rem";
+        var open = document.createElement("a");
+        open.href = a.getAttribute("data-qr-open");
+        open.textContent = a.getAttribute("data-qr-open-label");
+        open.style.cssText = "display:block;margin-top:.75rem;padding:.6rem;background:#1e3a5c;color:#fcfbf8;font-size:.875rem;text-decoration:none";
+        qrBox.appendChild(open);
+      }
       document.body.appendChild(qrBox);
       return;
     }

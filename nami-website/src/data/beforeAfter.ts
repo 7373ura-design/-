@@ -16,7 +16,7 @@ type PairInfo = {
   concept?: boolean;
 };
 
-// Next: the Shonan house in Japan (holiday stay / sale / asset), once the
+// No before / after pairs for now (the Shonan house was dropped). 
 // owner's concept design is ready. Add it here with its two pictures.
 const info: PairInfo[] = [];
 

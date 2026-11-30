@@ -36,19 +36,26 @@ function WeChatIcon({ className = "h-6 w-6" }: { className?: string }) {
  * Contact buttons that stay on the right while scrolling. Each one opens its
  * app: on a phone LINE, WhatsApp and WeChat open directly (nami.js tries the
  * app first, then the web link); on a computer LINE and WeChat show their QR
- * code to scan with a phone. Email opens the mail app.
+ * code to scan with a phone. WeChat has no web link to a profile, so on a
+ * phone it shows the QR with steps and a button that opens WeChat. Email opens
+ * the mail app.
  */
 export function FloatingContact({ lang }: { lang: Lang }) {
   const btn =
     "flex h-12 w-12 items-center justify-center rounded-full bg-navy text-paper shadow-lg ring-1 ring-paper/30 transition-transform hover:scale-105 hover:bg-deep";
   const scan = tr({ ja: "スマートフォンで読み取ってください", en: "Scan with your phone" }, lang);
+  const wechatSteps = tr(
+    { ja: "QRコードを長押しして保存し、WeChatの「スキャン」→「アルバム」から読み込んでください。", en: "Press and hold the QR code to save it, then in WeChat open Scan and choose it from your photos." },
+    lang,
+  );
+  const wechatOpen = tr({ ja: "WeChatを開く", en: "Open WeChat" }, lang);
   const items = [
-    site.wechat && { href: site.wechat, label: "WeChat", icon: <WeChatIcon />, qr: "/images/contact/wechat-qr.png" },
+    site.wechat && { href: site.wechat, label: "WeChat", icon: <WeChatIcon />, qr: "/images/contact/wechat-qr.png", phoneQr: true },
     site.line && { href: site.line, label: "LINE", icon: <LineIcon />, app: site.lineApp, qr: "/images/contact/line-qr.png" },
     site.whatsapp && { href: site.whatsapp, label: "WhatsApp", icon: <WhatsAppIcon />, app: site.whatsappApp },
     { href: site.instagram, label: "Instagram", icon: <InstagramIcon /> },
     { href: `mailto:${site.email}`, label: tr({ ja: "メール", en: "Email" }, lang), icon: <MailIcon />, mail: true },
-  ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; app?: string; qr?: string; mail?: boolean }[];
+  ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; app?: string; qr?: string; mail?: boolean; phoneQr?: boolean }[];
   return (
     <nav
       aria-label={tr({ ja: "お問い合わせ", en: "Contact" }, lang)}
@@ -63,6 +70,9 @@ export function FloatingContact({ lang }: { lang: Lang }) {
           data-qr={i.qr}
           data-qr-name={i.qr ? i.label : undefined}
           data-qr-scan={i.qr ? scan : undefined}
+          data-qr-phone={i.phoneQr ? wechatSteps : undefined}
+          data-qr-open={i.phoneQr ? "weixin://" : undefined}
+          data-qr-open-label={i.phoneQr ? wechatOpen : undefined}
           className={btn}
           aria-label={i.label}
           title={i.label}
