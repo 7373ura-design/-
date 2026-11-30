@@ -63,7 +63,7 @@ export function HomesView({ lang }: { lang: Lang }) {
         eyebrow={{ en: "NAMI Home · Interior Design · Sydney", ja: "NAMI Home · 住まいのインテリアデザイン · シドニー" }}
         title={{ en: "Interiors for\nthe way you live.", ja: "暮らし方に合わせた、\n住まいのデザイン。" }}
         body={homesHero.body}
-        image={{ src: "/images/portfolio/living-in-green/06.jpg", alt: "Living in Green by NAMI: a bright living room opening through wide glass doors onto a timber deck and garden", position: "50% 55%" }}
+        image={{ src: "/images/portfolio/living-in-green/01.jpg", alt: "Living in Green by NAMI: a new home with a black timber facade, a warm orange wall, a timber deck and garden", position: "50% 80%" }}
         links={[
           { href: "#find", label: { en: "Find what you need", ja: "お悩みから探す" } },
           { href: localHref(lang, "/book"), label: { en: "Book a free consultation", ja: "無料相談を予約する" } },
