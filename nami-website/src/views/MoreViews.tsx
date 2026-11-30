@@ -415,7 +415,7 @@ export function WorriesView({ lang }: { lang: Lang }) {
         </nav>
       </PageTop>
       {journey.map((j) => (
-        <Section key={j.key} id={j.key} kicker={j.title.en.toUpperCase()} title={{ en: `${j.title.en}.`, ja: `${j.title.ja}。` }}>
+        <Section key={j.key} id={j.key} kicker={j.title.en.toUpperCase()} title={{ en: `${j.title.en}.`, ja: `${j.title.ja}。` }} intro={j.intro}>
           <div className="mt-8">
             <WorryTable items={j.items} />
           </div>

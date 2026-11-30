@@ -12,7 +12,7 @@ type Point = { title: Bi; line: Bi };
 export const whyChoose: { title: Bi; body: Bi }[] = [
   {
     title: { en: "Too young to know enough? Not a chance.", ja: "若いから、知識が足りない? そんなことはありません。" },
-    body: { en: "Yes, I'm 23, and I can't match a long career yet. So I've closed the gap with hard work: not just instinct, but knowledge backed by qualifications in law, real estate in Japan and NSW, interior design, Japanese gardens and architecture. And fresh eyes, free of assumptions, on your home.", ja: "はい、私は23歳です。長いキャリアには、まだかないません。だから、その差を努力で埋めてきました。感覚だけでなく、法律、日本とNSW州の不動産、インテリアデザイン、日本庭園、建築の資格に裏づけられた知識。そして思い込みのない新しい目で、あなたの家を見ます。" },
+    body: { en: "Yes, I'm 23, and I can't match a long career yet. So I've closed the gap with hard work: not just instinct, but knowledge backed by qualifications in real estate in Japan and NSW, interior design, Japanese gardens and architecture. And fresh eyes, free of assumptions, on your home.", ja: "はい、私は23歳です。長いキャリアには、まだかないません。だから、その差を努力で埋めてきました。感覚だけでなく、日本とNSW州の不動産、インテリアデザイン、日本庭園、建築の資格に裏づけられた知識。そして思い込みのない新しい目で、あなたの家を見ます。" },
   },
   {
     title: { en: "Supported by Japan Homes.", ja: "ジャパンホームズのサポート。" },
@@ -82,10 +82,11 @@ export const beliefs: { key: string; title: Bi; body: Bi; points?: Point[]; note
 ];
 
 /** ③ How we work: wherever you are, worry → how we help. */
-export const journey: { key: string; title: Bi; items: { worry: Bi; help: Bi }[] }[] = [
+export const journey: { key: string; title: Bi; intro?: Bi; items: { worry: Bi; help: Bi }[] }[] = [
   {
     key: "before-you-buy",
     title: { en: "Before you buy", ja: "家を買う前" },
+    intro: { en: "I look at every property with you through both a real estate and a design lens. Buy with the finished home in mind.", ja: "不動産とデザインの両方の目で、一緒に物件を見ます。完成した家を思い描いてから買いましょう。" },
     items: [
       { worry: { en: "Isn't building or buying a home expensive?", ja: "家を建てる・買うのは高い?" }, help: { en: "There are more ways to save than you might expect. With trusted brokers and agents, we work out how to bring the cost down.", ja: "思っているより、節約できる方法はあります。信頼できるブローカーや不動産会社と一緒に、費用を下げる方法を考えます。" } },
       { worry: { en: "Where do I start looking?", ja: "どこから探せばいい?" }, help: { en: "We introduce a trusted real estate agent.", ja: "信頼できる不動産会社をご紹介します。" } },
@@ -95,6 +96,7 @@ export const journey: { key: string; title: Bi; items: { worry: Bi; help: Bi }[]
   {
     key: "just-bought",
     title: { en: "Just bought", ja: "買ったばかり" },
+    intro: { en: "You have the keys. Now let's work out what this home could become. A clear plan before any work begins.", ja: "鍵を手にしたら、この家がどんな家になれるかを一緒に考えましょう。工事の前に、はっきりした計画を。" },
     items: [
       { worry: { en: "What does our ideal home look like?", ja: "理想の家って、どんな家?" }, help: { en: "With knowledge of both real estate and architecture, we turn your ideal into a real plan.", ja: "不動産と建築の両方の知識で、理想を実際のプランにします。" } },
       { worry: { en: "Renovate all at once, or in stages?", ja: "一度に直す?少しずつ?" }, help: { en: "We decide together.", ja: "一緒に決めます。" } },
@@ -104,6 +106,7 @@ export const journey: { key: string; title: Bi; items: { worry: Bi; help: Bi }[]
   {
     key: "budget",
     title: { en: "Budget", ja: "予算" },
+    intro: { en: "Good design shouldn't mean an endless bill. I plan the numbers with you. Every dollar has a reason.", ja: "いいデザインに、終わりのない請求は似合いません。数字も一緒に計画します。1ドルにも理由がある使い方を。" },
     items: [
       { worry: { en: "Isn't design expensive?", ja: "デザインって高いのでは?" }, help: { en: "Because we handle everything from design to arranging builders, we plan your budget from the design stage. You can start with just one room.", ja: "デザインから施工会社の手配までまとめて行うので、デザインの段階から予算を計画できます。1部屋からでも始められます。" } },
       { worry: { en: "Where should we spend?", ja: "どこにお金をかけるべき?" }, help: { en: "With a real estate eye: spend where it adds value, save where it doesn't.", ja: "不動産の目で見て、価値が上がるところにかけ、そうでないところは抑えます。" } },
@@ -113,6 +116,7 @@ export const journey: { key: string; title: Bi; items: { worry: Bi; help: Bi }[]
   {
     key: "design",
     title: { en: "Design", ja: "デザイン" },
+    intro: { en: "You see your home before it's built, so every choice is made with confidence. See it, feel it, then build it.", ja: "工事の前に家を見られるので、どの選択も自信を持って決められます。見て、感じて、それから建てる。" },
     items: [
       { worry: { en: "I can't picture it.", ja: "完成が想像できない。" }, help: { en: "Mood boards show the feel. 3D shows the finished room. You see it before anything is built.", ja: "ムードボードで雰囲気を、3Dで完成した部屋を。工事の前に見られます。" } },
       { worry: { en: "Will it turn out as I imagined?", ja: "思っていた通りになる?" }, help: { en: "No \"this isn't what I imagined\" after it's built. From visiting the site and planning the layout to choosing materials, we do it together.", ja: "できてから「思っていたのと違う」とならないように。現地の確認、レイアウト、素材選びまで、一緒に進めます。" } },
@@ -122,6 +126,7 @@ export const journey: { key: string; title: Bi; items: { worry: Bi; help: Bi }[]
   {
     key: "build",
     title: { en: "Build", ja: "工事" },
+    intro: { en: "Once the design is set, I stay with you through the hardest part. You live your life. I coordinate.", ja: "デザインが決まったら、いちばん大変なところも一緒にいます。あなたはいつもの暮らしを。調整は私が。" },
     items: [
       { worry: { en: "Who will build it?", ja: "誰が工事するの?" }, help: { en: "We find trusted, licensed builders. You don't need to run around.", ja: "信頼できる、ライセンスを持つ施工会社を探します。あちこち探し回る必要はありません。" } },
       { worry: { en: "Are the quotes fair?", ja: "見積もりは適正?" }, help: { en: "We arrange quotes and compare them.", ja: "見積もりを手配して、比べます。" } },
@@ -129,15 +134,24 @@ export const journey: { key: string; title: Bi; items: { worry: Bi; help: Bi }[]
     ],
   },
   {
+    key: "moving-day",
+    title: { en: "Moving day", ja: "引っ越し" },
+    intro: { en: "Leave the things around your home to me, too. I arrange trusted professionals for you.", ja: "家のまわりのことも、任せてください。信頼できるプロを手配します。" },
+    items: [
+      { worry: { en: "Moving day feels overwhelming.", ja: "引っ越しが大変。" }, help: { en: "We arrange trusted removalists.", ja: "信頼できる引っ越し業者を手配します。" } },
+      { worry: { en: "No time to keep the house clean.", ja: "掃除の時間がない。" }, help: { en: "We arrange trusted, regular house cleaning.", ja: "信頼できる、定期的なハウスクリーニングを手配します。" } },
+      { worry: { en: "The new place needs a clean before we move in.", ja: "入居前に掃除をしておきたい。" }, help: { en: "Cleaning before and after your move, arranged.", ja: "引っ越し前後のクリーニングを手配します。" } },
+    ],
+  },
+  {
     key: "after-you-move-in",
     title: { en: "After you move in", ja: "住み始めてから" },
+    intro: { en: "A home keeps changing with the people in it. I'm still here when it does. Support doesn't end at handover.", ja: "家は、住む人とともに変わり続けます。そのときも、私はここにいます。お手伝いは引き渡しで終わりません。" },
     items: [
       { worry: { en: "It doesn't feel finished.", ja: "なんだか完成した感じがしない。" }, help: { en: "Small decor, small furniture, even one storage piece can change a room completely.", ja: "小さな雑貨や家具、収納ひとつでも、部屋はがらりと変わります。" } },
       { worry: { en: "Each room feels different.", ja: "部屋ごとにバラバラ。" }, help: { en: "We tie the rooms together with colour and materials.", ja: "色と素材で、部屋どうしをつなげます。" } },
       { worry: { en: "Not enough storage.", ja: "収納が足りない。" }, help: { en: "Storage ideas that fit your life.", ja: "暮らしに合う収納のアイデアを。" } },
       { worry: { en: "We don't know what tableware or small things to buy.", ja: "器や小物まで手が回らない。" }, help: { en: "We help you choose them, so everything feels like one home.", ja: "家全体がまとまるように、一緒に選びます。" } },
-      { worry: { en: "Moving day feels overwhelming.", ja: "引っ越しが大変。" }, help: { en: "We arrange trusted removalists, and cleaning before and after your move.", ja: "信頼できる引っ越し業者と、引っ越し前後のクリーニングを手配します。" } },
-      { worry: { en: "No time to keep the house clean.", ja: "掃除の時間がない。" }, help: { en: "We arrange trusted, regular house cleaning.", ja: "信頼できる、定期的なハウスクリーニングを手配します。" } },
     ],
   },
 ];
@@ -255,13 +269,11 @@ export const story: { title: Bi; body: Bi }[] = [
 
 /** Qualifications, as in ① Why choose NAMI? (plus residential drafting). */
 export const qualifications: Point[] = [
-  { title: { en: "Bachelor of Laws (Japan)", ja: "法学士(日本)" }, line: { en: "Contracts and the law behind every property.", ja: "契約や、不動産にかかわる法律の基礎。" } },
+  { title: { en: "Licensed Real Estate Agent (Japan & NSW)", ja: "不動産の資格(日本・NSW州)" }, line: { en: "Design with your property's value in mind.", ja: "住まいの価値まで考えたデザインを。" } },
   { title: { en: "Interior Design & Property Styling", ja: "インテリアデザイン&プロパティスタイリング" }, line: { en: "Layouts, colours, materials and styling.", ja: "レイアウト、色、素材、スタイリング。" } },
   { title: { en: "Japanese Garden Design", ja: "日本庭園デザイン" }, line: { en: "How rooms meet light and the outdoors.", ja: "部屋と光、外とのつながりを。" } },
   { title: { en: "Japanese Architecture", ja: "日本建築" }, line: { en: "The University of Tokyo.", ja: "東京大学。" } },
   { title: { en: "Residential Drafting (Certificate IV)", ja: "住宅製図(Certificate IV)" }, line: { en: "Australian residential drafting.", ja: "オーストラリアの住宅製図。" } },
-  { title: { en: "NSW Real Estate Registration", ja: "NSW州 不動産資格" }, line: { en: "Design with your property's value in mind.", ja: "住まいの価値まで考えたデザインを。" } },
-  { title: { en: "Licensed Real Estate Agent, Japan", ja: "宅地建物取引士(日本)" }, line: { en: "宅地建物取引士, Japan's national licence.", ja: "日本の国家資格。" } },
 ];
 
 /** Numbers. DRAFT: Japan Homes figures to be confirmed with Japan Homes before launch. */
