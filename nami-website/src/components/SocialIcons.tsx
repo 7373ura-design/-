@@ -44,7 +44,7 @@ export function EmailButton({
   children: React.ReactNode;
 }) {
   return (
-    <a href={`mailto:${site.email}`} className={className}>
+    <a href={`mailto:${site.email}`} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
     </a>
   );

@@ -34,9 +34,9 @@ function WeChatIcon({ className = "h-6 w-6" }: { className?: string }) {
 
 /**
  * Contact buttons that stay on the right while scrolling. Each one opens its
- * app: on a phone LINE, WhatsApp and WeChat open directly (nami.js tries the
- * app first, then the web link); on a computer LINE and WeChat show their QR
- * code to scan with a phone. WeChat has no web link to a profile, so on a
+ * app the same way Instagram does: a normal web link in a new window, which a
+ * phone hands straight to the app (LINE opens its add-friend screen, WhatsApp
+ * the chat). On a computer LINE and WeChat show their QR code to scan. WeChat has no web link to a profile, so on a
  * phone it shows the QR with steps and a button that opens WeChat. Email opens
  * the mail app.
  */
@@ -51,8 +51,8 @@ export function FloatingContact({ lang }: { lang: Lang }) {
   const wechatOpen = tr({ ja: "WeChatを開く", en: "Open WeChat" }, lang);
   const items = [
     site.wechat && { href: site.wechat, label: "WeChat", icon: <WeChatIcon />, qr: "/images/contact/wechat-qr.png", phoneQr: true },
-    site.line && { href: site.line, label: "LINE", icon: <LineIcon />, app: site.lineApp, qr: "/images/contact/line-qr.png" },
-    site.whatsapp && { href: site.whatsapp, label: "WhatsApp", icon: <WhatsAppIcon />, app: site.whatsappApp },
+    site.line && { href: site.line, label: "LINE", icon: <LineIcon />, qr: "/images/contact/line-qr.png" },
+    site.whatsapp && { href: site.whatsapp, label: "WhatsApp", icon: <WhatsAppIcon /> },
     { href: site.instagram, label: "Instagram", icon: <InstagramIcon /> },
     { href: `mailto:${site.email}`, label: tr({ ja: "メール", en: "Email" }, lang), icon: <MailIcon />, mail: true },
   ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode; app?: string; qr?: string; mail?: boolean; phoneQr?: boolean }[];
@@ -65,8 +65,8 @@ export function FloatingContact({ lang }: { lang: Lang }) {
         <a
           key={i.label}
           href={i.href}
-          {...(i.mail ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-          data-app={i.app}
+          target="_blank"
+          rel="noopener noreferrer"
           data-qr={i.qr}
           data-qr-name={i.qr ? i.label : undefined}
           data-qr-scan={i.qr ? scan : undefined}

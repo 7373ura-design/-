@@ -117,14 +117,14 @@
 
   /* ------------------------------------------------------- chat buttons */
 
-  // On a phone, open the app itself (LINE add-friend, WhatsApp chat); if it
-  // doesn't open, fall back to the web link, which also opens the app when
-  // installed. On a computer, LINE and WeChat show their QR code instead.
+  // On a computer, LINE and WeChat show their QR code to scan with a phone.
+  // On a phone the links open normally (the phone hands them to the app);
+  // only WeChat, which has no link to a profile, shows its QR with steps.
   var touch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   var qrBox = null;
   function closeQr() { if (qrBox) { qrBox.remove(); qrBox = null; } }
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[data-app], a[data-qr]");
+    var a = e.target.closest && e.target.closest("a[data-qr]");
     if (!a) { if (qrBox && !qrBox.contains(e.target)) closeQr(); return; }
     var phoneQr = touch && a.getAttribute("data-qr-phone");
     if ((!touch && a.getAttribute("data-qr")) || phoneQr) {
@@ -146,24 +146,14 @@
         qrBox.style.bottom = "1rem";
         var open = document.createElement("a");
         open.href = a.getAttribute("data-qr-open");
+        open.target = "_blank";
+        open.rel = "noopener";
         open.textContent = a.getAttribute("data-qr-open-label");
         open.style.cssText = "display:block;margin-top:.75rem;padding:.6rem;background:#1e3a5c;color:#fcfbf8;font-size:.875rem;text-decoration:none";
         qrBox.appendChild(open);
       }
       document.body.appendChild(qrBox);
       return;
-    }
-    var app = a.getAttribute("data-app");
-    if (touch && app) {
-      e.preventDefault();
-      var web = a.href, left = false;
-      var onHide = function () { if (document.hidden) left = true; };
-      document.addEventListener("visibilitychange", onHide);
-      window.location.href = app;
-      setTimeout(function () {
-        document.removeEventListener("visibilitychange", onHide);
-        if (!left && !document.hidden) window.open(web, "_blank", "noopener");
-      }, 1500);
     }
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeQr(); });
