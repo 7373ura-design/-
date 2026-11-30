@@ -8,7 +8,7 @@ import { KindWords, LinkList, ServiceCards } from "@/components/more";
 import { JsonLd, breadcrumbLd, serviceLd } from "@/components/JsonLd";
 import { brands, getBrand } from "@/data/brands";
 import { guides } from "@/data/guides";
-import { valueIntro, valueNote, valuePoints } from "@/data/homes";
+import { valueDD, valueIntro, valueNote, valuePoints } from "@/data/homes";
 import { afterCare, kindWords } from "@/data/nami";
 import { services } from "@/data/services";
 import { brandSites, getBrandSite } from "@/data/sites";
@@ -123,6 +123,17 @@ export function BrandSiteView({ lang, slug }: { lang: Lang; slug: string }) {
         <Section id="value" kicker="WHAT ADDS VALUE" title={{ en: "Where it\nreally counts.", ja: "本当に効く場所に、\nお金をかける。" }} intro={valueIntro}>
           <Notes items={valuePoints} />
           <p className="mt-6 text-[0.9375rem] leading-relaxed text-navy/60">{tr(valueNote, lang)}</p>
+        </Section>
+      )}
+
+      {slug === "nami-value" && (
+        <Section id="due-diligence" kicker="DUE DILIGENCE" title={{ en: "Check the facts\nbefore you buy.", ja: "買う前に、\n事実を確かめる。" }} intro={valueDD.intro}>
+          <div className="mt-8 flex items-end gap-5 border-t border-vermilion/60 pt-5">
+            <p className="title shrink-0 text-[3rem] !leading-none">{valueDD.numbers[0].value}</p>
+            <p className="text-[0.9375rem] leading-relaxed text-navy/75">{tr(valueDD.numbers[0].label, lang)}</p>
+          </div>
+          <Notes items={valueDD.items} />
+          <p className="mt-6 text-[0.9375rem] leading-relaxed text-navy/60">{tr(valueDD.note, lang)}</p>
         </Section>
       )}
 

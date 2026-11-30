@@ -301,3 +301,30 @@ export const everydayDesign: { title: Bi; line: Bi }[] = [
   { title: { en: "Linen and textiles", ja: "布もの" }, line: { en: "Bedding, curtains and throws in natural fibres", ja: "自然素材の寝具、カーテン、ブランケット" } },
   { title: { en: "Plants and flowers", ja: "植物と花" }, line: { en: "Greenery and seasonal flowers that bring the garden in", ja: "庭を室内に連れてくる緑と季節の花" } },
 ];
+
+/**
+ * NAMI Value: checking an investment property before buying (due diligence),
+ * done with our partner Japan Homes. The 300+ figure is Japan Homes' own:
+ * investment properties it has worked on, rentals and sales together.
+ */
+export const valueDD = {
+  intro: {
+    en: "An investment property can't be judged from photos and advertising. With our partner Japan Homes, we separate what is confirmed, what the seller or developer says, and what is only an estimate, so you can decide with clear facts.",
+    ja: "投資物件は、写真や広告だけでは判断できません。パートナーのジャパンホームズと一緒に、確かめられた事実、売主や開発会社の説明、試算の数字を分けて整理し、はっきりした材料で判断できるようにします。",
+  },
+  numbers: [
+    { value: "300+", label: { en: "Investment properties our partner Japan Homes has worked on, rentals and sales together", ja: "パートナーのジャパンホームズが関わってきた投資物件（賃貸・売買の合計）" } },
+  ],
+  items: [
+    { title: { en: "Recent sales nearby", ja: "周りの成約価格" }, line: { en: "What similar homes actually sold for, not their asking prices.", ja: "似た広さ・間取りの家が、実際にいくらで売れたか。売り出し価格ではなく、成約価格で比べます。" } },
+    { title: { en: "Rental demand", ja: "賃貸の需要" }, line: { en: "Rents in the area, how long homes stay empty, and who rents there.", ja: "地域の家賃、空室の期間、どんな人が借りているか。" } },
+    { title: { en: "The area's future", ja: "地域の将来" }, line: { en: "Population and housing growth, and planned schools, hospitals and transport.", ja: "人口や住宅の増え方、学校・病院・交通の整備予定。" } },
+    { title: { en: "Costs and what's left", ja: "費用と手残り" }, line: { en: "Purchase taxes, fees, maintenance and loan interest, and what is actually left from the rent or sale.", ja: "購入時の税金、管理費、修繕、ローンの金利。家賃や売値から、実際に手元に残る額を試算します。" } },
+    { title: { en: "Risks", ja: "リスク" }, line: { en: "Delays in building or selling, falling prices and exchange rates, and what happens if things go the wrong way.", ja: "工事や販売の遅れ、価格の下落、為替。悪いほうに転んだときにどうなるかも試算します。" } },
+    { title: { en: "Value interiors can add", ja: "内装で上げられる価値" }, line: { en: "From NAMI's side: what to change so it rents or sells sooner, on better terms.", ja: "NAMIの視点で、どこを直せば早く、良い条件で貸せる・売れるか。" } },
+  ],
+  note: {
+    en: "This research gathers the facts for your decision. It is not a valuation or financial advice; for the final decision, talk to your accountant, lawyer or other advisers as needed.",
+    ja: "この調査は、購入を判断するための材料をそろえるものです。物件の査定や投資の助言ではありません。最終的な判断は、必要に応じて会計士や弁護士などの専門家とご相談ください。",
+  },
+};

@@ -70,6 +70,7 @@ export const brandSites: BrandSite[] = [
     menu: [
       { href: "/nami-value#services", label: { en: "SERVICES", ja: "サービス" } },
       { href: "/nami-value#value", label: { en: "WHAT ADDS VALUE", ja: "価値を上げる場所" } },
+      { href: "/nami-value#due-diligence", label: { en: "DUE DILIGENCE", ja: "購入前の調査" } },
       { href: "/nami-value#process", label: { en: "HOW IT WORKS", ja: "進め方" } },
       { href: "/nami-value#faq", label: { en: "FAQ", ja: "よくある質問" } },
     ],
@@ -77,6 +78,7 @@ export const brandSites: BrandSite[] = [
       { worry: { en: "We're selling soon. What's worth fixing?", ja: "もうすぐ売る。何を直すべき?" }, to: S("styling-for-sale-and-rent"), label: { en: "Styling to sell or rent", ja: "売る・貸すためのスタイリング" } },
       { worry: { en: "The rooms look empty or tired in photos", ja: "写真で部屋がさみしく、古く見える" }, to: S("styling-for-sale-and-rent"), label: { en: "Styling for photos and open homes", ja: "撮影・内覧のスタイリング" } },
       { worry: { en: "I bought a new apartment in Australia from overseas", ja: "海外からオーストラリアの新築物件を買った" }, to: S("investor-turnkey-interiors"), label: { en: "Turnkey interiors", ja: "おまかせ内装パッケージ" } },
+      { worry: { en: "I'm thinking of buying an investment property. Is it a good one?", ja: "投資物件を買おうか迷っている。本当にいい物件?" }, to: "/nami-value#due-diligence", label: { en: "Check before you buy", ja: "購入前の調査" } },
       { worry: { en: "Short-stay or long-term rental: which interior?", ja: "民泊と長期賃貸、どんな内装がいい?" }, to: S("styling-for-sale-and-rent"), label: { en: "Rental fit-out", ja: "賃貸用の内装" } },
     ],
     steps: [
@@ -94,6 +96,10 @@ export const brandSites: BrandSite[] = [
       {
         q: { en: "I'm overseas. Can everything be done remotely?", ja: "海外にいます。すべて遠隔でお願いできますか?" },
         a: { en: "Yes. We handle the work on site and keep you updated online with photos, in Japanese, Chinese or English.", ja: "はい。現地での作業はこちらで行い、写真付きでオンラインでご報告します。日本語・中国語・英語に対応しています。" },
+      },
+      {
+        q: { en: "Can you check a property before we buy it?", ja: "買う前に、物件を調べてもらえますか?" },
+        a: { en: "Yes, together with our partner Japan Homes, which has worked on more than 300 investment properties, rentals and sales together. We look at recent sales, rental demand, the area's future, costs and risks, and what interiors could add.", ja: "はい。賃貸・売買を合わせて300件以上の投資物件に関わってきたパートナーのジャパンホームズと一緒に、周りの成約価格、賃貸の需要、地域の将来、費用とリスク、内装で上げられる価値を調べます。" },
       },
       {
         q: { en: "Is this a valuation?", ja: "これは査定ですか?" },
