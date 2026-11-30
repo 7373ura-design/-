@@ -93,16 +93,38 @@ export function BrandSiteView({ lang, slug }: { lang: Lang; slug: string }) {
         body={b.lead}
         image={b.photo}
         links={[
-          { href: "#find", label: { en: "Find what you need", ja: "お悩みから探す" } },
+          slug === "nami-value"
+            ? { href: "#due-diligence", label: { en: "Check before you buy", ja: "購入前の調査" } }
+            : { href: "#find", label: { en: "Find what you need", ja: "お悩みから探す" } },
           { href: localHref(lang, "/book"), label: { en: "Book a free consultation", ja: "無料相談を予約する" } },
         ]}
       />
+
+      {slug === "nami-value" && (
+        <Section id="due-diligence" kicker="DUE DILIGENCE" title={{ en: "Check the facts\nbefore you buy.", ja: "買う前に、\n事実を確かめる。" }} intro={valueDD.intro}>
+          <div className="mt-8 flex items-end gap-5 border-t border-vermilion/60 pt-5">
+            <p className="title shrink-0 text-[3rem] !leading-none">{valueDD.numbers[0].value}</p>
+            <p className="text-[0.9375rem] leading-relaxed text-navy/75">{tr(valueDD.numbers[0].label, lang)}</p>
+          </div>
+          <h3 className="title mt-12 text-[1.35rem]">{tr({ en: "What we check", ja: "調べること" }, lang)}</h3>
+          <Notes items={valueDD.items} />
+          <h3 className="title mt-12 text-[1.35rem]">{tr({ en: "How far we help", ja: "どこまでお手伝いするか" }, lang)}</h3>
+          <Steps items={valueDD.scope} />
+          <p className="mt-6 text-[0.9375rem] leading-relaxed text-navy/60">{tr(valueDD.note, lang)}</p>
+        </Section>
+      )}
 
       <Section id="find" kicker="START HERE" title={{ en: "What's on\nyour mind?", ja: "どんなことで\nお困りですか?" }} intro={{ en: "Choose the one closest to you. Each link goes to the page that answers it.", ja: "近いものを選んでください。それぞれ、答えが書いてあるページにつながっています。" }}>
         <Finder lang={lang} items={site.finder} />
       </Section>
 
-      <Section id="services" kicker="SERVICES" title={{ en: "What we do.", ja: "できること。" }} intro={site.forWho} wide>
+      <Section
+        id="services"
+        kicker={slug === "nami-value" ? "AFTER YOU BUY" : "SERVICES"}
+        title={slug === "nami-value" ? { en: "After you buy:\nrent or sell well.", ja: "買ったあとは、\n良い条件で貸す・売る。" } : { en: "What we do.", ja: "できること。" }}
+        intro={slug === "nami-value" ? { en: "Interiors that help an investment property rent or sell sooner, on better terms. For owners selling their own home too.", ja: "投資物件を、早く良い条件で貸せる・売れるようにする内装です。ご自宅を売る方にも。" } : site.forWho}
+        wide
+      >
         {items.length > 0 ? <ServiceCards lang={lang} items={items} /> : slug === "nami-japan" && <Notes items={japanNow} />}
       </Section>
 
@@ -126,19 +148,6 @@ export function BrandSiteView({ lang, slug }: { lang: Lang; slug: string }) {
         </Section>
       )}
 
-      {slug === "nami-value" && (
-        <Section id="due-diligence" kicker="DUE DILIGENCE" title={{ en: "Check the facts\nbefore you buy.", ja: "買う前に、\n事実を確かめる。" }} intro={valueDD.intro}>
-          <div className="mt-8 flex items-end gap-5 border-t border-vermilion/60 pt-5">
-            <p className="title shrink-0 text-[3rem] !leading-none">{valueDD.numbers[0].value}</p>
-            <p className="text-[0.9375rem] leading-relaxed text-navy/75">{tr(valueDD.numbers[0].label, lang)}</p>
-          </div>
-          <h3 className="title mt-12 text-[1.35rem]">{tr({ en: "What we check", ja: "調べること" }, lang)}</h3>
-          <Notes items={valueDD.items} />
-          <h3 className="title mt-12 text-[1.35rem]">{tr({ en: "How far we help", ja: "どこまでお手伝いするか" }, lang)}</h3>
-          <Steps items={valueDD.scope} />
-          <p className="mt-6 text-[0.9375rem] leading-relaxed text-navy/60">{tr(valueDD.note, lang)}</p>
-        </Section>
-      )}
 
       <Section id="process" kicker="HOW IT WORKS" title={{ en: "How it works.", ja: "進め方。" }}>
         {slug !== "nami-japan" && <ImageStrip lang={lang} items={[{ src: "/images/stock/materials.jpg", alt: "Image: timber, washi, stone and fabric samples laid out with a floor plan" }]} />}

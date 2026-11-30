@@ -31,10 +31,10 @@ export const brands: Brand[] = [
   {
     slug: "nami-value",
     name: "NAMI Value",
-    tagline: { en: "Design to sell or rent sooner, on better terms.", ja: "早く、良い条件で売る・貸すためのデザインを。" },
+    tagline: { en: "Invest with the facts in hand.", ja: "投資物件を、事実で確かめてから。" },
     lead: {
-      en: "Pre-sale styling timed to your sale, rental fit-outs, and turnkey interiors for overseas buyers. Backed by real estate qualifications in Australia and Japan.",
-      ja: "売り出しの予定に合わせた売却前のスタイリング、賃貸用の内装、海外オーナー向けのおまかせ内装。オーストラリアと日本の不動産の資格を生かして。",
+      en: "For investors in Australian property: we check a property before you buy, with our partner Japan Homes, which has worked on more than 300 investment properties, rentals and sales together. After you buy, we design and style it to rent or sell sooner, on better terms.",
+      ja: "オーストラリアの投資物件を検討している方へ。賃貸・売買を合わせて300件以上の投資物件に関わってきたパートナーのジャパンホームズと一緒に、買う前に物件を調べます。買ったあとは、早く、良い条件で貸せる・売れるように内装を整えます。",
     },
     services: ["styling-for-sale-and-rent", "investor-turnkey-interiors"],
     guides: ["pre-sale-styling-sydney", "buying-new-property-from-overseas", "add-value-before-you-sell"],

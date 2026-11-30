@@ -66,29 +66,32 @@ export const brandSites: BrandSite[] = [
     short: "Value",
     color: "#3B4A9A",
     logo: "/images/logo/nami-logo-value.png",
-    forWho: { en: "For owners who want to sell or rent sooner, on better terms.", ja: "家を早く、良い条件で売りたい・貸したい方へ。" },
+    forWho: { en: "For investors buying or holding property in Australia.", ja: "オーストラリアで投資物件を買う方、持っている方へ。" },
     menu: [
-      { href: "/nami-value#services", label: { en: "SERVICES", ja: "サービス" } },
-      { href: "/nami-value#value", label: { en: "WHAT ADDS VALUE", ja: "価値を上げる場所" } },
       { href: "/nami-value#due-diligence", label: { en: "DUE DILIGENCE", ja: "購入前の調査" } },
+      { href: "/nami-value#services", label: { en: "AFTER YOU BUY", ja: "買ったあと" } },
       { href: "/nami-value#process", label: { en: "HOW IT WORKS", ja: "進め方" } },
       { href: "/nami-value#faq", label: { en: "FAQ", ja: "よくある質問" } },
     ],
     finder: [
-      { worry: { en: "We're selling soon. What's worth fixing?", ja: "もうすぐ売る。何を直すべき?" }, to: S("styling-for-sale-and-rent"), label: { en: "Styling to sell or rent", ja: "売る・貸すためのスタイリング" } },
-      { worry: { en: "The rooms look empty or tired in photos", ja: "写真で部屋がさみしく、古く見える" }, to: S("styling-for-sale-and-rent"), label: { en: "Styling for photos and open homes", ja: "撮影・内覧のスタイリング" } },
-      { worry: { en: "I bought a new apartment in Australia from overseas", ja: "海外からオーストラリアの新築物件を買った" }, to: S("investor-turnkey-interiors"), label: { en: "Turnkey interiors", ja: "おまかせ内装パッケージ" } },
       { worry: { en: "I'm thinking of buying an investment property. Is it a good one?", ja: "投資物件を買おうか迷っている。本当にいい物件?" }, to: "/nami-value#due-diligence", label: { en: "Check before you buy", ja: "購入前の調査" } },
-      { worry: { en: "Short-stay or long-term rental: which interior?", ja: "民泊と長期賃貸、どんな内装がいい?" }, to: S("styling-for-sale-and-rent"), label: { en: "Rental fit-out", ja: "賃貸用の内装" } },
+      { worry: { en: "The developer's figures look good. Are they real?", ja: "開発会社の資料の数字はいい。でも本当?" }, to: "/nami-value#due-diligence", label: { en: "Check before you buy", ja: "購入前の調査" } },
+      { worry: { en: "I bought a new apartment in Australia from overseas", ja: "海外からオーストラリアの新築物件を買った" }, to: S("investor-turnkey-interiors"), label: { en: "Turnkey interiors", ja: "おまかせ内装パッケージ" } },
+      { worry: { en: "I want to rent it out on better terms", ja: "もっと良い条件で貸したい" }, to: S("styling-for-sale-and-rent"), label: { en: "Rental fit-out", ja: "賃貸用の内装" } },
+      { worry: { en: "We're selling soon. What's worth fixing?", ja: "もうすぐ売る。何を直すべき?" }, to: S("styling-for-sale-and-rent"), label: { en: "Styling to sell", ja: "売るためのスタイリング" } },
     ],
     steps: [
-      { title: { en: "Get in touch", ja: "お問い合わせ" }, line: { en: "Tell us about the property and your timing, in English, Japanese or Chinese", ja: "物件とご予定の時期をお聞かせください。日本語・英語・中国語で" } },
-      { title: { en: "Property review", ja: "物件の確認" }, line: { en: "On site or online: what to change, what to leave, and what it will cost", ja: "現地またはオンラインで。直すところ、そのままでいいところ、費用まで" } },
-      { title: { en: "Plan the timing", ja: "時期を計画" }, line: { en: "Around your photo shoot, open homes, settlement or first tenants", ja: "撮影、内覧、引き渡し、入居の予定に合わせて" } },
-      { title: { en: "Work and styling", ja: "工事とスタイリング" }, line: { en: "Builders arranged through Japan Homes; furniture and styling by NAMI", ja: "施工会社はジャパンホームズを通して手配。家具とスタイリングはNAMIが" } },
-      { title: { en: "Ready to sell, rent or live in", ja: "売る・貸す・住む準備が完了" }, line: { en: "Photos and a short report, sent online if you are overseas", ja: "写真と簡単なご報告を。海外の方にはオンラインで" } },
+      { title: { en: "Get in touch", ja: "お問い合わせ" }, line: { en: "Tell us about the property and what you want from it, in English, Japanese or Chinese", ja: "物件と、投資の目的をお聞かせください。日本語・英語・中国語で" } },
+      { title: { en: "Research", ja: "調査" }, line: { en: "Documents, public data, questions to the seller, and the numbers, with Japan Homes", ja: "資料、公開データ、売主への質問、数字の試算。ジャパンホームズと一緒に" } },
+      { title: { en: "Report and talk it through", ja: "レポートとご説明" }, line: { en: "Facts, claims, estimates and risks kept apart, in Japanese or English", ja: "事実、先方の説明、試算、リスクを分けて。日本語・英語で" } },
+      { title: { en: "Your decision", ja: "購入の判断" }, line: { en: "You decide, with your accountant or lawyer as needed; we introduce them if you need", ja: "必要に応じて会計士・弁護士と。ご紹介もできます" } },
+      { title: { en: "Ready to rent or sell", ja: "貸す・売る準備" }, line: { en: "Interiors, furniture and styling by NAMI; builders arranged through Japan Homes", ja: "内装、家具、スタイリングはNAMIが。施工会社はジャパンホームズを通して" } },
     ],
     faq: [
+      {
+        q: { en: "Can you check a property before we buy it?", ja: "買う前に、物件を調べてもらえますか?" },
+        a: { en: "Yes, together with our partner Japan Homes, which has worked on more than 300 investment properties, rentals and sales together. We look at recent sales, rental demand, the area's future, costs and risks, and what interiors could add.", ja: "はい。賃貸・売買を合わせて300件以上の投資物件に関わってきたパートナーのジャパンホームズと一緒に、周りの成約価格、賃貸の需要、地域の将来、費用とリスク、内装で上げられる価値を調べます。" },
+      },
       {
         q: { en: "Do you work with our real estate agent?", ja: "うちの不動産会社と一緒に進められますか?" },
         a: { en: "Yes. Tell us your agent's dates for photos and open homes, and we plan the work and styling around them.", ja: "はい。撮影日や内覧会の日程を教えていただければ、それに合わせて工事とスタイリングを計画します。" },
@@ -96,10 +99,6 @@ export const brandSites: BrandSite[] = [
       {
         q: { en: "I'm overseas. Can everything be done remotely?", ja: "海外にいます。すべて遠隔でお願いできますか?" },
         a: { en: "Yes. We handle the work on site and keep you updated online with photos, in Japanese, Chinese or English.", ja: "はい。現地での作業はこちらで行い、写真付きでオンラインでご報告します。日本語・中国語・英語に対応しています。" },
-      },
-      {
-        q: { en: "Can you check a property before we buy it?", ja: "買う前に、物件を調べてもらえますか?" },
-        a: { en: "Yes, together with our partner Japan Homes, which has worked on more than 300 investment properties, rentals and sales together. We look at recent sales, rental demand, the area's future, costs and risks, and what interiors could add.", ja: "はい。賃貸・売買を合わせて300件以上の投資物件に関わってきたパートナーのジャパンホームズと一緒に、周りの成約価格、賃貸の需要、地域の将来、費用とリスク、内装で上げられる価値を調べます。" },
       },
       {
         q: { en: "Is this a valuation?", ja: "これは査定ですか?" },
@@ -183,7 +182,7 @@ export const getBrandSite = (slug: string) => brandSites.find((b) => b.slug === 
 export const groupFinder: Finder[] = [
   { worry: { en: "Renovating a kitchen, bathroom or the whole home", ja: "キッチン、浴室、家全体を直したい" }, to: "/nami-home", label: { en: "NAMI Home", ja: "NAMI Home" } },
   { worry: { en: "Building a new home, or want a hinoki bath", ja: "新築中、または檜風呂がほしい" }, to: "/nami-home", label: { en: "NAMI Home", ja: "NAMI Home" } },
-  { worry: { en: "Selling, renting or investing in a property", ja: "家を売る・貸す・投資する" }, to: "/nami-value", label: { en: "NAMI Value", ja: "NAMI Value" } },
+  { worry: { en: "Buying or holding an investment property", ja: "投資物件を買う・持っている" }, to: "/nami-value", label: { en: "NAMI Value", ja: "NAMI Value" } },
   { worry: { en: "Bought a home in Australia from overseas", ja: "海外からオーストラリアの物件を買った" }, to: "/nami-value", label: { en: "NAMI Value", ja: "NAMI Value" } },
   { worry: { en: "An office, clinic, shop or café", ja: "オフィス、クリニック、お店、カフェ" }, to: "/nami-works", label: { en: "NAMI Works", ja: "NAMI Works" } },
   { worry: { en: "A Japanese business opening in Australia", ja: "日本のお店・会社のオーストラリア出店" }, to: "/nami-works", label: { en: "NAMI Works", ja: "NAMI Works" } },
