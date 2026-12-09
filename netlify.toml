@@ -10,4 +10,4 @@
   # The site's own address, used in share previews and the sitemap.
   NEXT_PUBLIC_SITE_URL = "https://nami-studio.com.au"
   # Google Analytics 4 measurement ID (G-…). Empty = analytics off.
-  NEXT_PUBLIC_GA_ID = ""
+  NEXT_PUBLIC_GA_ID = "G-EJGHQXCYWG"
