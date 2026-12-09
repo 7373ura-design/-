@@ -59,8 +59,11 @@ export default function Page() {
             <span className="text-vermilion">Free</span> Interior Design Project
           </h1>
           <p className="mt-4 text-[1.1rem] leading-relaxed text-navy/80">
-            NAMI STUDIO has just launched. To celebrate, we&rsquo;re designing 10 homes and workplaces for
-            free: for homeowners, people planning to buy or build, and local businesses.
+            To celebrate the launch of NAMI STUDIO, we&rsquo;re designing 10 homes and workplaces for free.
+          </p>
+          <p className="mt-3 text-[1rem] leading-relaxed text-navy/70">
+            <span className="font-semibold text-navy">Who it&rsquo;s for:</span> homeowners, people planning to buy or
+            build, and local businesses.
           </p>
           <div className="mt-7 max-w-sm">
             <Apply />
@@ -81,15 +84,17 @@ export default function Page() {
       {/* Any space */}
       <section className="bg-cream">
         <div className="mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-16">
-          <h2 className="title text-[1.9rem] !leading-tight md:text-[2.3rem]">One room is fine. So is a shop.</h2>
+          <h2 className="title text-[1.9rem] !leading-tight md:text-[2.3rem]">Big or small, all welcome</h2>
+          <ul className="mt-4 space-y-2 text-[1.05rem] text-navy/85">
+            <li>✓ Just one room</li>
+            <li>✓ The whole home or workplace</li>
+            <li>✓ Or simply a quick chat about your ideas</li>
+          </ul>
           <div className="mt-5 flex flex-wrap gap-2">
             {spaces.map((s) => (
               <span key={s} className="fd-chip">{s}</span>
             ))}
           </div>
-          <p className="mt-5 text-[1.05rem] leading-relaxed text-navy/80">
-            Even a quick chat is welcome: &ldquo;I&rsquo;d love my home to feel like this&hellip;&rdquo;
-          </p>
         </div>
       </section>
 
