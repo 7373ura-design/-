@@ -1,30 +1,5 @@
 /* Free-design landing page */
 
-.fd-cap {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.4s, transform 0.4s ease-out;
-  pointer-events: none;
-}
-.fd-cap.is-on {
-  opacity: 1;
-  transform: none;
-}
-
-.fd-stage canvas {
-  display: block;
-  position: absolute;
-  inset: 0;
-}
-.fd-fallback {
-  display: none;
-}
-.no-webgl .fd-fallback {
-  display: block;
-}
-
 /* Slim Apply bar once the first screen has gone */
 .fd-bar {
   position: fixed;
@@ -68,5 +43,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fd-up { opacity: 1; transform: none; transition: none; }
-  .fd-cap { transition: none; }
 }
