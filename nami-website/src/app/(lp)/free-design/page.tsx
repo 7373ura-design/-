@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { Apply } from "./Apply";
@@ -29,8 +30,6 @@ const included = [
   "Help finding a licensed builder",
 ];
 
-const wave = "M0 40 C50 10 100 10 150 40 C200 70 250 70 300 40 C350 10 400 10 450 40 C500 70 550 70 600 40 V120 H0Z";
-
 export default function Page() {
   return (
     <main className="min-h-screen overflow-x-clip bg-paper text-navy">
@@ -46,7 +45,7 @@ export default function Page() {
           </a>
         </header>
 
-        <div className="relative z-10 mx-auto w-full max-w-xl flex-1 px-6 pt-6 text-center">
+        <div className="relative z-10 mx-auto w-full max-w-xl flex-1 px-6 pt-2 text-center">
           <p className="text-[0.8rem] font-semibold tracking-[0.25em] text-vermilion">10 PLACES ONLY</p>
           <h1 className="title mt-2 text-[6.5rem] !leading-none text-vermilion" aria-label="FREE interior design">
             {"FREE".split("").map((c, k) => (
@@ -62,20 +61,25 @@ export default function Page() {
           <div className="mx-auto mt-6 max-w-sm">
             <Apply />
           </div>
-          <p className="fd-hint mt-8 text-[0.9rem] text-navy/60">
-            Scroll and watch a room come to life <span aria-hidden>↓</span>
+          <p className="fd-hint mt-6 text-[0.9rem] text-navy/60">
+            Scroll: Nami will build you a room <span aria-hidden>↓</span>
           </p>
         </div>
 
-        <div className="fd-sea" aria-hidden>
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d={wave} fill="#75c9d5" />
-            <path d={wave} fill="#75c9d5" transform="translate(600 0)" />
-          </svg>
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d={wave} fill="#2a8bc0" transform="translate(0 18)" />
-            <path d={wave} fill="#2a8bc0" transform="translate(600 18)" />
-          </svg>
+        {/* Sydney coast, with Nami waving hello */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[36svh] overflow-hidden" aria-hidden>
+          <img
+            data-a="coast"
+            src="/images/free-design/coast.webp"
+            alt=""
+            width={1360}
+            height={768}
+            className="h-full w-full object-cover object-[50%_70%]"
+          />
+          <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-paper to-transparent" />
+          <div className="fd-pop absolute bottom-[6%] left-[4%] w-[26%] max-w-[150px]">
+            <img src="/images/free-design/nami-wave.webp" alt="" className="fd-wobble w-full" />
+          </div>
         </div>
       </section>
 
