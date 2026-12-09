@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
+import { Apply } from "./Apply";
+import { Story } from "./Story";
 
 /*
  * Free design landing page: where the QR codes on stickers, posters and posts
- * lead. One short page in English, then straight to the application Google Form.
- * /js/nami.js writes the visitor's source (utm_source) into the form's
- * "Where did you hear about NAMI?" answer, so each response shows its entry point.
+ * lead. A short scroll story (a room furnished step by step), then the offer and
+ * straight to the application Google Form. /js/nami.js writes the visitor's
+ * source (utm_source) into the form's "Where did you hear about NAMI?" answer.
  */
-
-/** The application Google Form. Its address is on printed flyers: never change the form itself. */
-const form = "https://docs.google.com/forms/d/e/1FAIpQLSfLiB77PlbyEcLeFKjqI4LZnaBKxnl810lzG8sEOXcsO-Q7hw/viewform";
-/** "Where did you hear about NAMI?" (its "Other" box takes the source code) */
-const sourceEntry = "20157931";
-const applyHref = `${form}?usp=pp_url&entry.${sourceEntry}=__other_option__&entry.${sourceEntry}.other_option_response=website`;
 
 export const metadata: Metadata = {
   title: "Free Interior Design for Homes & Workplaces in Sydney | NAMI",
@@ -33,76 +29,93 @@ const included = [
   "Help finding a licensed builder",
 ];
 
-function Apply() {
-  return (
-    <a
-      href={applyHref}
-      data-form-link
-      className="flex w-full items-center justify-center gap-3 bg-vermilion px-6 py-5 text-center text-paper transition-opacity hover:opacity-90"
-    >
-      <span>
-        <span className="block text-[1.25rem] font-semibold tracking-wide">Apply now</span>
-        <span className="block text-[0.85rem] opacity-90">Takes about 3 minutes</span>
-      </span>
-      <span aria-hidden className="text-[1.5rem]">→</span>
-    </a>
-  );
-}
+const wave = "M0 40 C50 10 100 10 150 40 C200 70 250 70 300 40 C350 10 400 10 450 40 C500 70 550 70 600 40 V120 H0Z";
 
 export default function Page() {
   return (
-    <main className="mx-auto min-h-screen max-w-xl bg-paper text-navy">
-      <header className="flex items-center justify-between px-5 py-4">
-        <a href="/" aria-label="NAMI website">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo/nami-logo.png" alt="NAMI" width={724} height={188} className="h-8 w-auto" />
-        </a>
-        <a href="/" className="text-[0.9rem] underline underline-offset-4 opacity-70">
-          Visit our website
-        </a>
-      </header>
+    <main className="min-h-screen overflow-x-clip bg-paper text-navy">
+      {/* First screen */}
+      <section className="relative flex min-h-[100svh] flex-col bg-paper">
+        <header className="mx-auto flex w-full max-w-xl items-center justify-between px-5 py-4">
+          <a href="/" aria-label="NAMI website">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/logo/nami-logo.png" alt="NAMI" width={724} height={188} className="h-8 w-auto" />
+          </a>
+          <a href="/" className="text-[0.9rem] underline underline-offset-4 opacity-70">
+            Visit our website
+          </a>
+        </header>
 
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/portfolio/simply-special/01.jpg"
-        alt="A calm timber deck designed by NAMI"
-        width={1800}
-        height={1200}
-        className="aspect-[3/2] w-full object-cover"
-      />
+        <div className="relative z-10 mx-auto w-full max-w-xl flex-1 px-6 pt-6 text-center">
+          <p className="text-[0.8rem] font-semibold tracking-[0.25em] text-vermilion">10 PLACES ONLY</p>
+          <h1 className="title mt-2 text-[6.5rem] !leading-none text-vermilion" aria-label="FREE interior design">
+            {"FREE".split("").map((c, k) => (
+              <span key={k} className="fd-hop" style={{ animationDelay: `${0.15 + k * 0.12}s` }} aria-hidden>
+                {c}
+              </span>
+            ))}
+          </h1>
+          <p className="title mt-2 text-[1.9rem] !leading-tight">Interior design for homes &amp; workplaces</p>
+          <p className="mx-auto mt-3 max-w-sm text-[1rem] leading-relaxed text-navy/75">
+            Your home, shop, office or café in Sydney: calm, natural spaces from a designer from Japan.
+          </p>
+          <div className="mx-auto mt-6 max-w-sm">
+            <Apply />
+          </div>
+          <p className="fd-hint mt-8 text-[0.9rem] text-navy/60">
+            Scroll and watch a room come to life <span aria-hidden>↓</span>
+          </p>
+        </div>
 
-      <section className="px-5 pb-8 pt-7">
-        <p className="text-[0.8rem] font-semibold tracking-[0.2em] text-vermilion">10 PLACES ONLY</p>
-        <h1 className="title mt-2 text-[3.6rem] !leading-none">FREE</h1>
-        <p className="title mt-1 text-[2rem] !leading-tight">Interior design for homes &amp; workplaces</p>
-        <p className="mt-4 text-[1.05rem] leading-relaxed text-navy/80">
-          Your home, shop, office or café in Sydney: calm, natural spaces from a designer from Japan.
-        </p>
-        <div className="mt-6">
-          <Apply />
+        <div className="fd-sea" aria-hidden>
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d={wave} fill="#75c9d5" />
+            <path d={wave} fill="#75c9d5" transform="translate(600 0)" />
+          </svg>
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d={wave} fill="#2a8bc0" transform="translate(0 18)" />
+            <path d={wave} fill="#2a8bc0" transform="translate(600 18)" />
+          </svg>
         </div>
       </section>
 
-      <section className="border-t border-navy/15 px-5 py-7">
-        <h2 className="text-[0.8rem] font-semibold tracking-[0.2em] text-vermilion">WHAT YOU GET, FREE</h2>
+      <Story />
+
+      {/* What you get */}
+      <section className="mx-auto max-w-xl px-5 py-12">
+        <h2 className="fd-up text-[0.8rem] font-semibold tracking-[0.2em] text-vermilion">WHAT YOU GET, FREE</h2>
         <ul className="mt-3 divide-y divide-navy/10">
-          {included.map((line) => (
-            <li key={line} className="flex gap-3 py-3 text-[1.05rem]">
+          {included.map((line, k) => (
+            <li key={line} className="fd-up flex gap-3 py-3 text-[1.05rem]" style={{ transitionDelay: `${k * 90}ms` }}>
               <span aria-hidden className="text-vermilion">✓</span>
               {line}
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-[0.875rem] leading-relaxed text-navy/65">
+
+        <figure className="fd-up mt-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/portfolio/simply-special/01.jpg"
+            alt="A calm timber deck designed by NAMI"
+            width={1800}
+            height={1200}
+            loading="lazy"
+            className="aspect-[3/2] w-full rounded-2xl object-cover"
+          />
+          <figcaption className="mt-2 text-[0.85rem] text-navy/60">A real NAMI project in Sydney</figcaption>
+        </figure>
+
+        <p className="fd-up mt-6 text-[0.875rem] leading-relaxed text-navy/65">
           For homeowners, people planning to buy or build, and local businesses. Design only: construction, materials and
           furniture are not included.
         </p>
-        <div className="mt-6">
+        <div className="fd-up mt-6">
           <Apply />
         </div>
       </section>
 
-      <footer className="border-t border-navy/15 px-5 py-7 text-[0.9rem] text-navy/75">
+      <footer className="mx-auto max-w-xl border-t border-navy/15 px-5 pb-28 pt-7 text-[0.9rem] text-navy/75">
         <p>Questions? Just ask.</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
           <a href={site.whatsapp} className="underline underline-offset-4">WhatsApp {site.phone}</a>

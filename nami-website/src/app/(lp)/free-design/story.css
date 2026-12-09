@@ -1,0 +1,148 @@
+/* Free design page: motion that the scroll script does not drive. */
+
+/* Hero: FREE letters hop in with a squash, and the sea keeps moving */
+.fd-hop {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: fd-hop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes fd-hop {
+  0% { transform: translateY(-80px) scale(0.8, 1.3); opacity: 0; }
+  55% { transform: translateY(0) scale(1.25, 0.75); opacity: 1; }
+  75% { transform: translateY(-8px) scale(0.92, 1.08); }
+  100% { transform: none; }
+}
+
+.fd-sea {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 7rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fd-sea svg {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  animation: fd-roll 9s linear infinite;
+}
+.fd-sea svg + svg {
+  animation-duration: 14s;
+  animation-direction: reverse;
+  opacity: 0.7;
+}
+@keyframes fd-roll {
+  to { transform: translateX(-50%); }
+}
+
+.fd-hint {
+  animation: fd-bob 1.6s ease-in-out infinite;
+}
+@keyframes fd-bob {
+  50% { transform: translateY(6px); }
+}
+
+/* Story */
+.fd-sweep {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.fd-cap {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s, transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.fd-cap.is-on {
+  opacity: 1;
+  transform: none;
+}
+.fd-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-navy) 18%, transparent);
+  transition: background 0.3s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.fd-dot.is-on {
+  background: var(--color-vermilion);
+  transform: scale(1.25);
+}
+.fd-track {
+  position: absolute;
+  inset: 3rem 1rem auto 1rem;
+  border-bottom: 2px dashed color-mix(in srgb, var(--color-navy) 25%, transparent);
+}
+.fd-mascot {
+  animation: fd-wobble 0.9s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes fd-wobble {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  40% { transform: translateY(-7px) scale(0.94, 1.08); }
+  70% { transform: translateY(0) scale(1.1, 0.9); }
+}
+
+/* Shoji */
+.fd-shoji {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 2;
+  pointer-events: none;
+  background-color: #fbf7ee;
+  background-image:
+    linear-gradient(to right, rgba(140, 100, 60, 0.55) 3px, transparent 3px),
+    linear-gradient(to bottom, rgba(140, 100, 60, 0.55) 3px, transparent 3px);
+  background-size: 33.33% 16.66%;
+  border: 10px solid #b98a5c;
+  box-shadow: inset 0 0 40px rgba(185, 138, 92, 0.25);
+}
+.fd-letter {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+
+/* Slim Apply bar */
+.fd-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  transform: translate(-50%, 160%);
+  padding: 0.85rem 1.6rem;
+  border-radius: 9999px;
+  background: var(--color-vermilion);
+  color: var(--color-paper);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(30, 58, 92, 0.25);
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.fd-bar.is-on {
+  transform: translate(-50%, 0);
+}
+
+/* Reveal on view */
+.fd-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s, transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.fd-up.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-hop, .fd-sea svg, .fd-hint, .fd-mascot { animation: none; }
+  .fd-up { opacity: 1; transform: none; }
+}
