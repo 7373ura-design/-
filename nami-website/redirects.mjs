@@ -12,7 +12,7 @@
 const freeDesignSources = {
   flyer: ["japandi_flyer", "nami4_store", "nami4_letterbox"],
   poster: ["poster_north", "poster_east", "poster_cbd"],
-  online: ["gbp", "jams", "nichigo", "sekaidaisuki", "ig", "fb_japanese", "fb_local", "fb_page", "other_online"],
+  online: ["gbp", "jams", "nichigo", "sekaidaisuki", "ig", "fb", "other_online"],
 };
 const freeDesignLinks = Object.entries(freeDesignSources).flatMap(([medium, codes]) =>
   codes.map((code) => ({
