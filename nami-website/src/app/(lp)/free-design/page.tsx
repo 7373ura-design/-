@@ -128,14 +128,37 @@ export default function Page() {
           ))}
         </div>
         <p className="mt-4 text-[0.95rem]">
-          <a href="/" className="underline underline-offset-4">More of our work on our website →</a>
+          <a href="/nami-works" className="underline underline-offset-4">More of our work on our website →</a>
         </p>
+      </section>
+
+      {/* Who we are */}
+      <section className="mx-auto mt-12 max-w-5xl px-5 md:mt-16 md:px-8">
+        <div className="rounded-2xl bg-cream p-6 md:p-10">
+          <h2 className="title text-[1.9rem] !leading-tight md:text-[2.3rem]">Who is NAMI?</h2>
+          <p className="mt-3 text-[1.05rem] leading-relaxed text-navy/80">
+            NAMI STUDIO is a Japanese interior design studio founded by Nami, a designer from Japan.
+          </p>
+          <ul className="mt-4 space-y-2 text-[1rem] text-navy/80">
+            <li>✓ Qualified in interior design, architecture and Japanese gardens</li>
+            <li>✓ Real estate qualifications in Japan and NSW, so we design with your property&rsquo;s value in mind</li>
+            <li>✓ Mentored by Japan Homes, who have built homes across Australia and New Zealand for over 20 years</li>
+          </ul>
+          <p className="mt-5 text-[0.95rem]">
+            <a href="/about" className="underline underline-offset-4">Read more about us on our website →</a>
+          </p>
+        </div>
       </section>
 
       {/* Apply */}
       <section id="apply" className="mx-auto max-w-xl px-5 py-14 text-center md:py-20">
         <p className="text-[0.8rem] font-semibold tracking-[0.2em] text-vermilion">10 PLACES ONLY</p>
         <h2 className="title mt-3 text-[2rem] !leading-tight">Let&rsquo;s design your space</h2>
+        <ol className="mx-auto mt-5 max-w-xs space-y-2 text-left text-[1rem] text-navy/80">
+          <li><span className="mr-2 font-semibold text-vermilion">1</span>Apply online (about 3 minutes)</li>
+          <li><span className="mr-2 font-semibold text-vermilion">2</span>We get in touch to arrange a chat</li>
+          <li><span className="mr-2 font-semibold text-vermilion">3</span>Your free design consultation</li>
+        </ol>
         <div className="mx-auto mt-6 max-w-sm">
           <Apply />
         </div>
@@ -143,12 +166,13 @@ export default function Page() {
       </section>
 
       <footer className="mx-auto max-w-5xl border-t border-navy/15 px-5 pb-10 pt-7 text-[0.9rem] text-navy/75 md:px-8">
-        <p>Questions? Just ask.</p>
+        <p>Feel free to message us with any questions.</p>
         <div className="mt-3">
           <FloatingContact lang="en" inline />
         </div>
-        <p className="mt-6">
-          <a href="/" className="underline underline-offset-4">nami-studio.com.au</a> · NAMI STUDIO
+        <p className="mt-7">For more information, visit our website:</p>
+        <p className="mt-1">
+          <a href="/" className="text-[1.05rem] font-semibold underline underline-offset-4">nami-studio.com.au →</a>
         </p>
       </footer>
 
