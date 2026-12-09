@@ -4,8 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SITE_URL=$(grep -oP 'NEXT_PUBLIC_SITE_URL = "\K[^"]+' ../netlify.toml)
+GA_ID=$(grep -oP 'NEXT_PUBLIC_GA_ID = "\K[^"]*' ../netlify.toml || true)
 rm -rf .next out .netlify
-STATIC_EXPORT=1 NEXT_PUBLIC_SITE_URL="$SITE_URL" npx next build
+STATIC_EXPORT=1 NEXT_PUBLIC_SITE_URL="$SITE_URL" NEXT_PUBLIC_GA_ID="$GA_ID" npx next build
 node scripts/write-redirects.mjs
 cd ..
 NODE_USE_ENV_PROXY=1 NETLIFY_AUTH_TOKEN="${NETLIFY_AUTH_TOKEN:-proxy-injected}" \

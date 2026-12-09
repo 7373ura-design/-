@@ -2,7 +2,30 @@
  * Old addresses and where they now land. Used by next.config.ts and, for the
  * static build on Netlify, written to out/_redirects by scripts/write-redirects.mjs.
  */
+/**
+ * Short links for QR codes and posts: nami-studio.com.au/f/<code> opens the
+ * free-design page tagged with where the visitor came from (GA4 reads the utm_
+ * tags; nami.js writes the code into the form). Codes match the 集計 tab of
+ * the "NAMI B2C 配布・掲載リスト" sheet. A printed QR keeps working if the page
+ * moves: change the destination here, never the code.
+ */
+const freeDesignSources = {
+  flyer: ["japandi_flyer", "nami4_store", "nami4_letterbox"],
+  poster: ["poster_north", "poster_east", "poster_cbd"],
+  online: ["gbp", "jams", "nichigo", "sekaidaisuki", "ig", "fb_japanese", "fb_local", "fb_page", "other_online"],
+};
+const freeDesignLinks = Object.entries(freeDesignSources).flatMap(([medium, codes]) =>
+  codes.map((code) => ({
+    source: `/f/${code}`,
+    destination: `/free-design?utm_source=${code}&utm_medium=${medium}&utm_campaign=free_design`,
+    permanent: false,
+  })),
+);
+
 export const redirectList = [
+      ...freeDesignLinks,
+      // Any other code still lands on the page, tagged with that code
+      { source: "/f/:code", destination: "/free-design?utm_source=:code&utm_medium=link&utm_campaign=free_design", permanent: false },
       // Granny flats, ageing-in-place, schools and gardens are no longer offered
       { source: "/services/gardens-and-outdoor", destination: "/nami-home", permanent: true },
       { source: "/ja/services/gardens-and-outdoor", destination: "/ja/nami-home", permanent: true },

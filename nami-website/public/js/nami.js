@@ -197,10 +197,43 @@
     window.location.href = "mailto:" + f.getAttribute("data-enquiry") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 
+  /* ------------------------------------------------- where visitors came from */
+
+  // QR codes and links carry ?utm_source=…&utm_content=… (e.g. poster / chatswood-ramen).
+  // Remember it for this visit, and write it into the free-design form's
+  // "Where did you hear about NAMI?" answer so the response sheet shows it.
+  var SRC_KEY = "nami-src";
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    var s = p.get("utm_source");
+    if (!s) return;
+    var code = [s, p.get("utm_content")].filter(Boolean).join(" / ");
+    try { sessionStorage.setItem(SRC_KEY, code); } catch (err) {}
+  })();
+  function sourceCode() {
+    try { return sessionStorage.getItem(SRC_KEY) || ""; } catch (err) { return ""; }
+  }
+  function initFormLinks() {
+    var code = sourceCode();
+    if (!code) return;
+    $$("a[data-form-link]:not([data-src-ready])").forEach(function (a) {
+      a.setAttribute("data-src-ready", "");
+      a.href = a.href.replace(/other_option_response=[^&]*/, "other_option_response=" + encodeURIComponent(code));
+    });
+  }
+  // Count clicks on "Apply" in Google Analytics (if it is switched on)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-form-link]");
+    if (a && typeof window.gtag === "function") {
+      window.gtag("event", "form_open", { form: "free_design", source: sourceCode() || "website" });
+    }
+  });
+
   /* --------------------------------------------------------------- init */
 
   function init() {
     initLightboxes();
+    initFormLinks();
   }
   init();
   // The site swaps pages without a full reload: pick up new content as it arrives

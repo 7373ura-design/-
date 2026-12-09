@@ -18,6 +18,8 @@ const mincho = Shippori_Mincho({
   preload: false,
 });
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
 /** <html> for one language: English at "/", Japanese at "/ja". */
 export function SiteShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
@@ -30,6 +32,15 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
           <Footer />
           <FloatingContact lang={lang} />
         </LangProvider>
+        {/* Google Analytics 4: on only when NEXT_PUBLIC_GA_ID (G-…) is set in netlify.toml */}
+        {gaId && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+            </Script>
+          </>
+        )}
         {/* Photo viewer (shared with the static preview) */}
         <Script src="/js/nami.js" strategy="afterInteractive" />
       </body>
