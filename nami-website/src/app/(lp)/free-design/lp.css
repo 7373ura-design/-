@@ -1,0 +1,72 @@
+/* Free-design landing page */
+
+.fd-cap {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s, transform 0.4s ease-out;
+  pointer-events: none;
+}
+.fd-cap.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.fd-stage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.fd-fallback {
+  display: none;
+}
+.no-webgl .fd-fallback {
+  display: block;
+}
+
+/* Slim Apply bar once the first screen has gone */
+.fd-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  transform: translate(-50%, 170%);
+  padding: 0.85rem 1.7rem;
+  border-radius: 9999px;
+  background: var(--color-vermilion);
+  color: var(--color-paper);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(30, 58, 92, 0.25);
+  transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.fd-bar.is-on {
+  transform: translate(-50%, 0);
+}
+
+/* Reveal on view */
+.fd-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fd-up.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.fd-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-navy) 20%, transparent);
+  background: var(--color-paper);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-up { opacity: 1; transform: none; transition: none; }
+  .fd-cap { transition: none; }
+}

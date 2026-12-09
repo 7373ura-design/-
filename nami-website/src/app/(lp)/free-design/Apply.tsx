@@ -14,7 +14,7 @@ export function Apply({ note = "Takes about 3 minutes", className = "" }: { note
     <a
       href={applyHref}
       data-form-link
-      className={`fd-apply flex w-full items-center justify-center gap-3 rounded-full bg-vermilion px-6 py-4 text-center text-paper shadow-[0_6px_0_#b63f2a] transition-transform active:translate-y-[4px] active:shadow-[0_2px_0_#b63f2a] ${className}`}
+      className={`fd-apply flex w-full items-center justify-center gap-4 rounded-full bg-vermilion px-7 py-4 text-center text-paper shadow-[0_12px_28px_-10px_rgba(232,85,59,0.7)] transition hover:bg-[#d64b32] active:scale-[0.98] ${className}`}
     >
       <span>
         <span className="block text-[1.2rem] font-semibold tracking-wide">Apply now, it&rsquo;s free</span>
