@@ -38,9 +38,9 @@ function WeChatIcon({ className = "h-6 w-6" }: { className?: string }) {
  * phone hands straight to the app (LINE opens its add-friend screen, WhatsApp
  * the chat). On a computer LINE and WeChat show their QR code to scan. WeChat has no web link to a profile, so on a
  * phone it shows the QR with steps and a button that opens WeChat. Email opens
- * the mail app.
+ * the mail app. `inline` lays them out as a row in the page instead.
  */
-export function FloatingContact({ lang }: { lang: Lang }) {
+export function FloatingContact({ lang, inline = false }: { lang: Lang; inline?: boolean }) {
   const btn =
     "flex h-12 w-12 items-center justify-center rounded-full bg-navy text-paper shadow-lg ring-1 ring-paper/30 transition-transform hover:scale-105 hover:bg-deep";
   const scan = tr({ ja: "スマートフォンで読み取ってください", en: "Scan with your phone" }, lang);
@@ -59,7 +59,11 @@ export function FloatingContact({ lang }: { lang: Lang }) {
   return (
     <nav
       aria-label={tr({ ja: "お問い合わせ", en: "Contact" }, lang)}
-      className="fixed bottom-20 right-3 z-[45] flex flex-col gap-2.5 md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2"
+      className={
+        inline
+          ? "flex flex-wrap gap-3"
+          : "fixed bottom-20 right-3 z-[45] flex flex-col gap-2.5 md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2"
+      }
     >
       {items.map((i) => (
         <a

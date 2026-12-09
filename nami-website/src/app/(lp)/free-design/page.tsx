@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import { site } from "@/data/site";
+import { FloatingContact } from "@/components/FloatingContact";
 import { Apply } from "./Apply";
 import { Effects } from "./Effects";
 import "./lp.css";
@@ -55,12 +55,11 @@ export default function Page() {
       {/* Offer */}
       <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 pb-12 pt-2 md:grid-cols-2 md:gap-12 md:px-8 md:pb-16 md:pt-8">
         <div>
-          <p className="text-[0.8rem] font-semibold tracking-[0.2em] text-vermilion">CELEBRATING OUR LAUNCH</p>
-          <h1 className="title mt-3 text-[2.7rem] !leading-[1.08] md:text-[3.5rem]">
-            Interior design, <span className="text-vermilion">free</span>
+          <h1 className="title text-[2.7rem] !leading-[1.08] md:text-[3.5rem]">
+            <span className="text-vermilion">Free</span> Interior Design Project
           </h1>
           <p className="mt-4 text-[1.1rem] leading-relaxed text-navy/80">
-            NAMI STUDIO has just opened in Sydney. To celebrate, we&rsquo;re designing 10 homes and workplaces for
+            NAMI STUDIO has just launched. To celebrate, we&rsquo;re designing 10 homes and workplaces for
             free: for homeowners, people planning to buy or build, and local businesses.
           </p>
           <div className="mt-7 max-w-sm">
@@ -75,7 +74,7 @@ export default function Page() {
             height={1200}
             className="aspect-[4/3] w-full rounded-2xl object-cover"
           />
-          <figcaption className="mt-2 text-[0.8rem] text-navy/55">A real NAMI project in Sydney</figcaption>
+          <figcaption className="mt-2 text-[0.8rem] text-navy/55">A past project in Sydney by our founder</figcaption>
         </figure>
       </section>
 
@@ -97,6 +96,9 @@ export default function Page() {
       {/* What's free */}
       <section className="mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-16">
         <h2 className="title text-[1.9rem] !leading-tight md:text-[2.3rem]">What&rsquo;s free</h2>
+        <p className="mt-3 text-[1.05rem] leading-relaxed text-navy/80">
+          Take as much or as little as you like. Just a design consultation is fine too.
+        </p>
         <ul className="mt-4 grid gap-x-8 md:grid-cols-2">
           {included.map((line) => (
             <li key={line} className="flex gap-3 border-b border-navy/10 py-3 text-[1.05rem]">
@@ -136,13 +138,12 @@ export default function Page() {
       </section>
 
       <footer className="mx-auto max-w-5xl border-t border-navy/15 px-5 pb-10 pt-7 text-[0.9rem] text-navy/75 md:px-8">
-        <p className="flex flex-wrap gap-x-4 gap-y-1">
-          <a href={site.whatsapp} className="underline underline-offset-4">WhatsApp {site.phone}</a>
-          <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>
-          <a href={site.instagram} className="underline underline-offset-4">{site.instagramHandle}</a>
-        </p>
-        <p className="mt-4">
-          <a href="/" className="underline underline-offset-4">nami-studio.com.au</a> · NAMI STUDIO, Sydney
+        <p>Questions? Just ask.</p>
+        <div className="mt-3">
+          <FloatingContact lang="en" inline />
+        </div>
+        <p className="mt-6">
+          <a href="/" className="underline underline-offset-4">nami-studio.com.au</a> · NAMI STUDIO
         </p>
       </footer>
 
