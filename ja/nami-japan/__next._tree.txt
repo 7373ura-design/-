@@ -1,0 +1,6 @@
+:HL["/_next/static/css/237ede1123478442.css","style"]
+:HL["/_next/static/css/70b14464c4e47e6c.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"nami-japan","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"ja","h":48,"c":"$Q2"}]]
+0:{"b":"oHO4gUFIxRZ2WeAbqJcek","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
